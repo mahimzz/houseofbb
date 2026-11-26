@@ -1,0 +1,8 @@
+# Netlify hosting (free plan allows selling). The site's pages are in /public,
+# and the three server functions below reuse the same code as the /api folder.
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"

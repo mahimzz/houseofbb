@@ -66,6 +66,18 @@ Customer clicks "Buy now"
 3. Buy your domain (e.g. houseofbb.co.uk), add it in **Vercel → Settings → Domains**, follow the DNS instructions, and update `SITE_URL`.
 4. Order one real tee yourself to check the print and the delivery.
 
+## Free hosting on Netlify (recommended)
+
+Vercel's free plan doesn't allow selling; Netlify's free plan does. The site works on both, with no code changes needed.
+
+1. Sign up at netlify.com with **"Log in with GitHub"**.
+2. **Add new site → Import an existing project → GitHub →** pick `houseofbb`. Netlify reads `netlify.toml`, so leave every setting as it is and click **Deploy**.
+3. **Site configuration → Environment variables:** add every line from `.env.example` (Stripe keys, `PRICE_PENCE`, `DROP_LIMIT`, Printful keys…).
+4. **Domain management → Add a domain:** `houseofbb.co.uk`. Netlify shows the DNS records to set at your domain company. They replace the Vercel ones. HTTPS is set up automatically.
+5. In Stripe, the webhook address stays the same: `https://houseofbb.co.uk/api/webhook`.
+6. Once it works on Netlify, you can delete the project in Vercel.
+
+
 ## Before launch: fill in the placeholders
 
 Search the `public` folder for `[`. You'll find:
