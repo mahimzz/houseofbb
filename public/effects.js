@@ -417,7 +417,7 @@
 
   /* ------------------------------------------------------------------ 2b. "Çay is brewing" footer */
   // FOOTER_SCENE: 'cay' = tea-glass scene (current) · 'skyline' = Istanbul Skyline V1 (also saved on branch istanbul-skyline-v1)
-  var FOOTER_SCENE = 'cay';
+  var FOOTER_SCENE = 'skyline';
   function cayFooter() {
     var footer = document.querySelector('.site-footer');
     if (!footer) return;
