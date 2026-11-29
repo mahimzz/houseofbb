@@ -170,39 +170,53 @@ legend { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom
 .ripple { fill: rgba(255, 255, 255, .22); animation: ripple 6s ease-in-out infinite; }
 .glint { fill: var(--sun); opacity: .5; animation: glint 2.6s ease-in-out infinite; }
 .istanbul[data-sky="day"] .glint { opacity: .35; }
-.gull path { stroke: var(--sil); opacity: .7; }
+.sky-gulls path { stroke: var(--sil); opacity: .7; }
 .istanbul[data-sky="night"] .sky-gulls { display: none; }
-.gull.g0 { animation: gull0 38s linear infinite; }
-.gull.g1 { animation: gull1 46s linear infinite -14s; }
-.gull.g2 { animation: gull0 52s linear infinite -30s; }
-.gull.g3 { animation: gull1 41s linear infinite -6s; }
-.sky-ferry { animation: ferry 95s linear infinite; }
-.s-hull { fill: #5B3A25; } .s-wood { fill: #3A2618; } .s-trim { fill: #C9A24E; } .s-port { fill: #24160F; } .s-sail { fill: #F3EBDA; } .s-rig { stroke: #3A2618; } .s-lantern { fill: #FFD58A; opacity: 0; }
-.flag { fill: #C8102E; }
-.ship-bob { animation: bob 4.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
-.istanbul[data-sky="golden"] .s-sail, .istanbul[data-sky="sunset"] .s-sail { fill: #F2CDAE; }
-.istanbul[data-sky="dawn"] .s-sail { fill: #E9DCD6; }
-.istanbul[data-sky="night"] .s-hull, .istanbul[data-sky="dusk"] .s-hull { fill: #2A1E2A; }
-.istanbul[data-sky="night"] .s-wood, .istanbul[data-sky="dusk"] .s-wood { fill: #1A1320; }
-.istanbul[data-sky="night"] .s-rig, .istanbul[data-sky="dusk"] .s-rig { stroke: #1A1320; }
-.istanbul[data-sky="night"] .s-sail, .istanbul[data-sky="dusk"] .s-sail { fill: #4E5277; }
-.istanbul[data-sky="night"] .s-trim, .istanbul[data-sky="dusk"] .s-trim { fill: #8A6E3A; }
-.istanbul[data-sky="night"] .s-port, .istanbul[data-sky="dusk"] .s-port { fill: #FFD58A; }
-.istanbul[data-sky="night"] .s-lantern, .istanbul[data-sky="dusk"] .s-lantern { opacity: 1; filter: drop-shadow(0 0 3px #FFC86B); }
-@keyframes bob { from { transform: rotate(-1.2deg) translateY(0) } to { transform: rotate(1.2deg) translateY(1.5px) } }
+@keyframes gullA { from { transform: translate(-40px, 70px) } 50% { transform: translate(800px, 44px) } to { transform: translate(1660px, 86px) } }
+@keyframes gullB { from { transform: translate(1650px, 40px) } 50% { transform: translate(760px, 64px) } to { transform: translate(-50px, 30px) } }
+@keyframes gullC { 0% { transform: translate(300px, 150px) } 25% { transform: translate(370px, 128px) } 50% { transform: translate(440px, 150px) } 75% { transform: translate(370px, 170px) } 100% { transform: translate(300px, 150px) } }
+@keyframes gullD { 0% { transform: translate(1380px, 120px) } 25% { transform: translate(1330px, 100px) } 50% { transform: translate(1280px, 122px) } 75% { transform: translate(1330px, 140px) } 100% { transform: translate(1380px, 120px) } }
+@keyframes gullE { 0% { transform: translate(880px, 70px) } 30% { transform: translate(960px, 190px) } 60% { transform: translate(1060px, 110px) } 100% { transform: translate(880px, 70px) } }
 .ferry-reflect { opacity: .22; }
+.bob { animation: bob 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.v-boat .bob { animation-duration: 1.9s; }
+@keyframes bob { from { transform: rotate(-.8deg) translateY(0) } to { transform: rotate(.8deg) translateY(1.2px) } }
 .wake { fill: rgba(255, 255, 255, .5); animation: wake 1.8s ease-out infinite; }
+.v-ferry1 { animation: shipL 70s linear infinite; --y: 266px; }
+.v-ferry2 { animation: shipR 96s linear infinite -50s; --y: 252px; }
+.v-ferry3 { animation: shipL 130s linear infinite -80s; --y: 241px; }
+.v-cargo  { animation: shipR 180s linear infinite -40s; --y: 239px; }
+.v-taxi   { animation: shipR 26s linear infinite -9s; --y: 279px; }
+.v-boat   { animation: shipL 88s linear infinite -26s; --y: 286px; }
+@keyframes shipL { from { transform: translate(1660px, var(--y)) } to { transform: translate(-240px, var(--y)) } }
+@keyframes shipR { from { transform: translate(-120px, var(--y)) } to { transform: translate(1780px, var(--y)) } }
+@keyframes wake { from { opacity: .7; transform: translateX(0) } to { opacity: 0; transform: translateX(18px) } }
 @keyframes twinkle { 0%, 100% { opacity: .3 } 50% { opacity: 1 } }
-@keyframes flicker { 0%, 92% { opacity: 1 } 96% { opacity: .5 } }
 @keyframes ripple { 0%, 100% { transform: translateX(0); opacity: .15 } 50% { transform: translateX(16px); opacity: .55 } }
 @keyframes glint { 0%, 100% { opacity: .15 } 50% { opacity: .75 } }
 @keyframes drift { from { transform: translateX(-60px) } to { transform: translateX(60px) } }
-@keyframes gull0 { from { transform: translate(-40px, 70px) } 50% { transform: translate(800px, 46px) } to { transform: translate(1660px, 84px) } }
-@keyframes gull1 { from { transform: translate(1650px, 40px) scale(.8) } 50% { transform: translate(760px, 62px) scale(.8) } to { transform: translate(-50px, 30px) scale(.8) } }
-@keyframes ferry { from { transform: translate(1640px, 264px) } to { transform: translate(-200px, 264px) } }
-@keyframes wake { from { opacity: .7; transform: translateX(0) } to { opacity: 0; transform: translateX(18px) } }
+/* background lights */
+.twk { animation: twk 4s ease-in-out infinite; }
+@keyframes twk { 0%, 100% { opacity: 1 } 40% { opacity: .25 } 55% { opacity: .9 } 70% { opacity: .4 } }
+.win { animation: flicker 7s steps(2) infinite; }
+@keyframes flicker { 0%, 88% { opacity: 1 } 92% { opacity: .3 } 96% { opacity: .85 } }
+.lamps circle { animation: lamp 5s ease-in-out infinite; } .lamps circle:nth-child(3n) { animation-delay: -1.7s } .lamps circle:nth-child(3n+1) { animation-delay: -3.1s }
+@keyframes lamp { 0%, 100% { opacity: 1 } 50% { opacity: .7 } 53% { opacity: .95 } }
+.bridge-lights, .night-sky { opacity: 0; transition: opacity 1.2s; }
+.istanbul[data-sky="night"] .bridge-lights, .istanbul[data-sky="dusk"] .bridge-lights { opacity: 1; }
+.istanbul[data-sky="sunset"] .bridge-lights { opacity: .7; }
+.istanbul[data-sky="night"] .night-sky, .istanbul[data-sky="dusk"] .night-sky { opacity: 1; }
+.led { fill: #8E5BD8; animation: led 9s linear infinite; }
+@keyframes led { 0% { fill: #8E5BD8 } 25% { fill: #3FA9F5 } 50% { fill: #39D3B4 } 75% { fill: #E05BA8 } 100% { fill: #8E5BD8 } }
+@keyframes carR { from { transform: translateX(0) } to { transform: translateX(280px) } }
+@keyframes carL { from { transform: translateX(280px) } to { transform: translateX(0) } }
+.beacon { fill: #FF5A4E; animation: blink 2.2s steps(1) infinite; }
+.blink { animation: blink 1.4s steps(1) infinite; }
+@keyframes blink { 0%, 60% { opacity: 1 } 61%, 100% { opacity: .1 } }
+.plane { animation: plane 110s linear infinite -20s; }
+@keyframes plane { from { transform: translate(-30px, 46px) } to { transform: translate(1640px, 20px) } }
 .istanbul.is-still * { animation: none !important; }
-.istanbul.is-still .sky-ferry { transform: translate(1040px, 264px); }
+.istanbul.is-still .v { transform: translate(1040px, var(--y)); } .istanbul.is-still .v-ferry2, .istanbul.is-still .v-cargo, .istanbul.is-still .v-taxi, .istanbul.is-still .v-boat, .istanbul.is-still .v-ferry3 { display: none; }
 
 /* ---------------------------------------------------------------- Rose petals */
 .petal-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9000; }

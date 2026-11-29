@@ -282,31 +282,62 @@
     var ripples = '';
     for (i = 0; i < 34; i++) ripples += '<rect class="ripple" style="animation-delay:' + (rnd() * 6).toFixed(1) + 's" x="' + f(rnd() * 1600) + '" y="' + f(B + 6 + rnd() * 60) + '" width="' + f(20 + rnd() * 50) + '" height="1" rx="0.5"/>';
 
-    // Ottoman galleon (kalyon), sailing left: bowsprit at the left, high carved stern at the right
-    function sail(x, y1, y2, w) {
-      return '<path class="s-sail" d="M' + (x - w) + ' ' + y1 + 'Q' + x + ' ' + (y1 - 3) + ' ' + (x + w) + ' ' + y1 + 'L' + f(x + w * 0.88) + ' ' + y2 + 'Q' + (x - 3) + ' ' + (y2 + 6) + ' ' + f(x - w * 0.88) + ' ' + y2 + 'Z"/>' +
-        '<rect class="s-wood" x="' + (x - w - 1) + '" y="' + (y1 - 1.5) + '" width="' + (2 * w + 2) + '" height="1.6"/>';
+    // ---- vessels (drawn once in <defs>, reused with <use>; colours come from CSS variables so they follow the time of day)
+    var V = 'style="fill:var(--';
+    var ferryDef = '<g id="hobb-ferry"><path ' + V + 'hull)" d="M0 -3H132L126 12H9Z"/><rect ' + V + 'dark)" x="5" y="7" width="122" height="3"/>' +
+      '<rect ' + V + 'deck)" x="12" y="-15" width="110" height="12"/><rect ' + V + 'deck)" x="30" y="-25" width="76" height="10"/>';
+    for (i = 0; i < 12; i++) ferryDef += '<rect ' + V + 'win)" x="' + (16 + i * 8.6) + '" y="-12" width="5" height="5"/>';
+    for (i = 0; i < 7; i++) ferryDef += '<rect ' + V + 'win)" x="' + (35 + i * 9.5) + '" y="-22" width="5" height="4"/>';
+    ferryDef += '<path ' + V + 'dark)" d="M62 -25L64 -44H75L77 -25Z"/><rect ' + V + 'hull)" x="63.4" y="-40" width="12.2" height="3"/>' +
+      '<rect ' + V + 'dark)" x="20" y="-36" width="1.2" height="21"/><rect ' + V + 'dark)" x="124" y="-30" width="1" height="15"/><path style="fill:#D0182F" d="M125 -30h8v5h-8z"/></g>';
+    var cargoDef = '<g id="hobb-cargo"><path ' + V + 'far2)" d="M0 0H200L194 10H8Z"/>';
+    for (i = 0; i < 13; i++) cargoDef += '<rect ' + V + 'far2)" x="' + (14 + i * 11) + '" y="' + (-7 - (i * 7) % 3 * 3) + '" width="10" height="' + (8 + (i * 7) % 3 * 3) + '"/>';
+    cargoDef += '<rect ' + V + 'far2)" x="166" y="-24" width="22" height="25"/><rect ' + V + 'far2)" x="173" y="-32" width="7" height="9"/><rect ' + V + 'far2)" x="20" y="-22" width="1.2" height="16"/>' +
+      '<circle ' + V + 'nav)" cx="20.6" cy="-23" r="1.4"/><circle ' + V + 'nav)" cx="176" cy="-34" r="1.4"/><rect ' + V + 'navw)" x="168" y="-20" width="18" height="2"/></g>';
+    var taxiDef = '<g id="hobb-taxi"><path style="fill:#F2C230" d="M0 -3H48L43 7H7Z"/><rect ' + V + 'dark)" x="4" y="2" width="40" height="1.6"/>' +
+      '<path ' + V + 'deck)" d="M14 -3V-11H32L36 -3Z"/><rect ' + V + 'win)" x="17" y="-9" width="14" height="4"/></g>';
+    var boatDef = '<g id="hobb-boat"><path style="fill:#2D6E8E" d="M0 -6Q4 6 14 7H40Q50 5 55 -7L46 -3H7Z"/><path style="fill:#F3EEE2" d="M3 -3H47L45 0H5Z"/>' +
+      '<rect ' + V + 'deck)" x="30" y="-13" width="12" height="10"/><rect ' + V + 'win)" x="33" y="-11" width="6" height="3"/><rect ' + V + 'dark)" x="18" y="-26" width="1" height="23"/>' +
+      '<path style="fill:#D0182F" d="M19 -26h7v4h-7z"/><circle ' + V + 'nav)" cx="45" cy="-15" r="1.6"/></g>';
+    function vessel(id, cls, sc, flip, wl, len, wakeN) {
+      var w = '';
+      for (var k = 0; k < wakeN; k++) w += '<rect class="wake" style="animation-delay:' + (k * 0.3).toFixed(1) + 's" x="' + (len + 2 + k * 13) + '" y="' + (wl - 5 + (k % 3) * 3) + '" width="' + (24 - k * 3) + '" height="1.3" rx="0.6"/>';
+      return '<g class="v ' + cls + '"><g transform="scale(' + (flip ? -sc : sc) + ' ' + sc + ')">' +
+        '<g class="ferry-reflect" transform="matrix(1 0 0 -1 0 ' + 2 * wl + ')"><use href="#' + id + '"/></g>' +
+        '<g class="bob"><use href="#' + id + '"/></g>' + w + '</g></g>';
     }
-    function pennant(x, y, len) { return '<path class="flag" d="M' + x + ' ' + y + 'h' + len + 'l-5 2.5 5 2.5h-' + len + 'z"/>'; }
-    var ferry = '<g id="hobb-ferry">' +
-      '<path class="s-rig" fill="none" stroke-width="0.6" d="M-30 -24L40 -98M40 -98L76 -112M76 -112L116 -84M116 -84L142 -24M40 -98L14 -6M76 -112L110 -6M76 -112L44 -6"/>' +
-      '<path class="s-wood" d="M5 -7L-31 -25L-30 -27L7 -10Z"/>' +
-      '<rect class="s-wood" x="39" y="-98" width="2.2" height="94"/><rect class="s-wood" x="75" y="-112" width="2.4" height="108"/><rect class="s-wood" x="115" y="-84" width="2" height="72"/>' +
-      sail(40, -58, -24, 18) + sail(40, -88, -62, 12) + sail(76, -66, -24, 23) + sail(76, -100, -70, 15) +
-      '<path class="s-sail" d="M129 -86L101 -26H133Z"/><rect class="s-wood" x="100" y="-87" width="1.4" height="66" transform="rotate(26 101 -54)"/>' +
-      '<path class="s-sail" d="M-26 -22L-6 -12L-4 -26Z"/>' +
-      '<path class="flag" d="M72.6 -52A7 7 0 1 0 79.4 -52A5.6 5.6 0 1 1 72.6 -52Z" transform="rotate(-90 76 -46)"/>' +
-      '<circle class="flag" cx="83" cy="-47" r="1.6"/>' +
-      pennant(41, -98, 16) + pennant(77, -112, 20) + pennant(116, -84, 13) +
-      '<rect class="s-wood" x="143" y="-36" width="1" height="16"/><path class="flag" d="M144 -36h11v8h-11z"/>' +
-      '<path class="s-hull" d="M0 -6L14 -4H108L116 -15L138 -20L142 -14Q140 4 128 10L32 12Q12 8 0 -6Z"/>' +
-      '<path class="s-trim" d="M14 -3H108L116 -14L138 -19L138.6 -16.6L117.4 -12L109.4 -0.6H14Z"/>' +
-      '<rect class="s-trim" x="20" y="5" width="104" height="1.4"/>';
-    for (i = 0; i < 9; i++) ferry += '<rect class="s-port" x="' + (26 + i * 10) + '" y="0" width="4" height="3.4"/>';
-    for (i = 0; i < 3; i++) ferry += '<rect class="s-port" x="' + (122 + i * 5) + '" y="-12" width="2.6" height="4"/>';
-    ferry += '<circle class="s-lantern" cx="141" cy="-23" r="2"/></g>';
-    var wake = '';
-    for (i = 0; i < 5; i++) wake += '<rect class="wake" style="animation-delay:' + (i * 0.3) + 's" x="' + (140 + i * 14) + '" y="' + (7 + (i % 3) * 3) + '" width="' + (26 - i * 3) + '" height="1.3" rx="0.6"/>';
+    var shipsFar = vessel('hobb-cargo', 'v-cargo', 0.42, true, 10, 200, 0) + vessel('hobb-ferry', 'v-ferry3', 0.4, false, 12, 132, 3);
+    var shipsNear = vessel('hobb-ferry', 'v-ferry2', 0.62, true, 12, 132, 4) + vessel('hobb-boat', 'v-boat', 0.85, false, 7, 55, 2) +
+      vessel('hobb-ferry', 'v-ferry1', 1, false, 12, 132, 5) + vessel('hobb-taxi', 'v-taxi', 0.95, true, 7, 48, 6);
+
+    // ---- more gulls: some cross the sky, some circle over the water
+    gulls = '';
+    var gullPlan = [['gullA', 38, 0, 1], ['gullB', 46, -14, 0.8], ['gullA', 52, -30, 0.7], ['gullB', 41, -6, 0.9], ['gullC', 14, 0, 0.8],
+      ['gullC', 17, -6, 0.65], ['gullD', 16, -3, 0.75], ['gullD', 19, -11, 0.6], ['gullA', 60, -44, 0.55], ['gullB', 33, -20, 1.1], ['gullE', 24, -8, 0.7]];
+    gullPlan.forEach(function (gp, j) {
+      gulls += '<g style="animation:' + gp[0] + ' ' + gp[1] + 's linear infinite ' + gp[2] + 's"><g transform="scale(' + gp[3] + ')"><path fill="none" stroke-width="1.6" stroke-linecap="round" d="M-9 0Q-5 -5 0 0Q5 -5 9 0">' +
+        '<animate attributeName="d" dur="' + (0.6 + (j % 4) * 0.13).toFixed(2) + 's" repeatCount="indefinite" values="M-9 0Q-5 -5 0 0Q5 -5 9 0;M-9 3Q-5 -1 0 0Q5 -1 9 3;M-9 0Q-5 -5 0 0Q5 -5 9 0"/></path></g></g>';
+    });
+
+    // ---- background lights: far shores, the bridge's colour-changing LEDs and traffic, a beacon, a plane
+    var farLights = '';
+    for (i = 0; i < 80; i++) {
+      var lx = i < 50 ? 1130 + rnd() * 470 : rnd() * 760, base = lx > 1120 ? B - 4 - rnd() * (lx > 1380 ? 30 : 18) : B - 46 - rnd() * 18 * (1 - lx / 900);
+      farLights += '<rect class="twk" style="animation-duration:' + (2 + rnd() * 5).toFixed(1) + 's;animation-delay:-' + (rnd() * 6).toFixed(1) + 's" x="' + f(lx) + '" y="' + f(base) + '" width="1.6" height="1.6"/>';
+    }
+    var bridgeLights = '';
+    for (i = 0; i < 26; i++) { x = 1352 + i * 10; bridgeLights += '<circle class="led" style="animation-delay:-' + (i * 0.35).toFixed(2) + 's" cx="' + x + '" cy="' + (B - 31) + '" r="1.3"/>'; }
+    for (i = 0; i < 12; i++) {
+      x = 1408 + i * 16; var ly = B - 96 + 62 * (1 - Math.pow((x - 1501) / 101, 2));
+      bridgeLights += '<circle class="led" style="animation-delay:-' + (i * 0.5).toFixed(2) + 's" cx="' + x + '" cy="' + f(ly) + '" r="1.1"/>';
+    }
+    bridgeLights += '<circle class="led" cx="1390" cy="' + (B - 97) + '" r="1.6"/><circle class="led" cx="1403" cy="' + (B - 97) + '" r="1.6"/>';
+    for (i = 0; i < 7; i++) {
+      bridgeLights += '<rect class="car" style="animation:carR ' + (8 + i * 1.7).toFixed(1) + 's linear infinite -' + (i * 2.3).toFixed(1) + 's" x="1340" y="' + (B - 36) + '" width="3" height="1.2" fill="#FFF4D6"/>';
+      bridgeLights += '<rect class="car" style="animation:carL ' + (9 + i * 1.5).toFixed(1) + 's linear infinite -' + (i * 1.9).toFixed(1) + 's" x="1340" y="' + (B - 34.5) + '" width="3" height="1.2" fill="#FF5A4E"/>';
+    }
+    bridgeLights += '<circle class="beacon" cx="1483" cy="' + (B - 114) + '" r="2.2"/>';
+    var plane = '<g class="plane"><circle r="1.3" fill="#FFFFFF"/><circle class="blink" cx="-5" r="1.3" fill="#FF4A3D"/></g>';
 
     return '<svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The Istanbul skyline: Galata Tower, the Blue Mosque, Hagia Sophia and Maiden’s Tower">' +
       '<defs>' +
@@ -319,25 +350,27 @@
         '<filter id="hobbBlur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>' +
         '<filter id="hobbRipple" filterUnits="userSpaceOnUse" x="0" y="' + B + '" width="1600" height="' + (300 - B) + '"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>' +
         '<mask id="hobbMoon"><circle r="15" fill="#fff"/><circle cx="7" cy="-5" r="13" fill="#000"/></mask>' +
+        ferryDef + cargoDef + taxiDef + boatDef +
         '<clipPath id="hobbSea"><rect y="' + B + '" width="1600" height="' + (300 - B) + '"/></clipPath>' +
       '</defs>' +
       '<rect width="1600" height="300" fill="url(#hobbSky)"/>' +
       '<g class="sky-stars" fill="#FFF6DA">' + stars + '</g>' +
       '<g class="sky-sun"><circle class="sun-glow" r="130" fill="url(#hobbGlow)"/><circle class="sun-disc" r="17"/><circle class="moon" r="15" mask="url(#hobbMoon)"/></g>' +
       '<g class="sky-clouds" filter="url(#hobbBlur)">' + clouds + '</g>' +
-      '<g class="sky-gulls">' + gulls + '</g>' +
-      '<g id="hobb-land"><g class="l-far">' + far + cable + '</g>' +
+      '<g class="sky-gulls">' + gulls + '</g>' + '<g class="night-sky">' + plane + '</g>' +
+      '<g id="hobb-land"><g class="l-far">' + far + cable + '</g>' + '<g class="lights" fill="#FFE2A6">' + farLights + '</g>' +
         '<rect class="haze" y="' + (B - 90) + '" width="1600" height="90" fill="url(#hobbHaze)"/>' +
         '<g class="l-mid">' + mid + '</g><g class="l-near">' + near + '</g><g class="l-lm">' + lm + '</g></g>' +
-      '<g class="lights" fill="#FFD58A">' + wins + '</g>' +
+      '<g class="lights" fill="#FFD58A">' + wins + '</g>' + '<g class="bridge-lights">' + bridgeLights + '</g>' +
       '<g class="lamps" fill="url(#hobbLamp)">' + lamps + '</g>' +
       '<rect class="sea" y="' + B + '" width="1600" height="' + (300 - B) + '" fill="url(#hobbWater)"/>' +
       '<g clip-path="url(#hobbSea)"><g class="reflection" filter="url(#hobbRipple)"><g transform="matrix(1 0 0 -1 0 ' + (2 * B) + ')"><use href="#hobb-land"/><g class="l-lm">' + mt + '</g></g></g></g>' +
       '<rect class="shoreline" y="' + (B - 1) + '" width="1600" height="1.5"/>' +
       '<g class="sky-glints">' + glints + '</g>' +
       '<g class="ripples">' + ripples + '</g>' +
+      '<g class="vessels">' + shipsFar + '</g>' +
       '<g class="island"><g class="l-lm">' + mt + '</g><g class="lights" fill="#FFD58A">' + mtWin + '</g></g>' +
-      '<g class="sky-ferry"><g transform="scale(.85)"><g class="ferry-reflect" transform="matrix(1 0 0 -1 0 24)"><use href="#hobb-ferry"/></g><g class="ship-bob">' + ferry + '</g><g class="wakes">' + wake + '</g></g></g>' +
+      '<g class="vessels">' + shipsNear + '</g>' +
       '</svg>';
   }
   function skyline() {
@@ -363,6 +396,10 @@
       q('.l-lm').forEach(function (g) { g.setAttribute('fill', lit ? 'url(#hobbFlood)' : c.sil); });
       wrap.style.setProperty('--cloud', c.cloud); wrap.style.setProperty('--cloud-op', c.cop);
       wrap.style.setProperty('--sun', c.sun); wrap.style.setProperty('--sil', c.sil); wrap.style.setProperty('--hor', c.hor);
+      var dark = lit, warm = mode === 'golden' || mode === 'sunset';
+      var vc = { hull: dark ? '#2C3456' : warm ? '#E8C3A6' : '#F4F1EA', deck: dark ? '#2C3456' : warm ? '#E5BFA2' : '#EDE8DE',
+        win: dark ? '#FFD58A' : '#2B3A55', dark: dark ? '#141829' : '#1E1E22', far2: mix(c.sil, c.hor, 0.5), nav: dark || mode === 'sunset' ? '#FFE9B0' : 'transparent', navw: dark ? '#FFD58A' : 'transparent' };
+      for (var k in vc) wrap.style.setProperty('--' + k, vc[k]);
       wrap.setAttribute('data-sky', mode);
       // the sun (or crescent moon) arcs across the sky through the day
       var frac = lit ? (((t.h + 24 - 19) % 24) * 60 + t.m) / 600 : ((t.h - 5) * 60 + t.m) / 840;
