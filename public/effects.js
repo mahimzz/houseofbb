@@ -1,7 +1,7 @@
 /* House of BB: Ottoman touches.
    1. Ebru (Ottoman paper-marbling) loading screen, once per visit
    2. A living Istanbul skyline above the footer, coloured by the real time in Istanbul
-   3. A rose-petal trail that follows the cursor (or bursts on tap)
+   3. A trail of evil-eye (nazar) beads that follows the cursor (or bursts on tap)
    Everything is skipped for visitors whose device asks for reduced motion. */
 (function () {
   'use strict';
@@ -415,7 +415,7 @@
     setInterval(paint, 30000);
   }
 
-  /* ------------------------------------------------------------------ 3. Rose-petal cursor */
+  /* ------------------------------------------------------------------ 3. Evil-eye (nazar) cursor trail */
   function petals() {
     if (reduce) return;
     var cv = document.createElement('canvas');
@@ -424,31 +424,32 @@
     var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), list = [], last = 0, running = false;
     function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener('resize', size);
-    var shades = ['#E58AA0', '#F2A7B8', '#D96C86', '#F7C3CF'];
+    var shades = [];
     function spawn(x, y, n, burst) {
       for (var i = 0; i < n; i++) {
         if (list.length > 60) list.shift();
         list.push({ x: x, y: y, vx: (Math.random() - 0.5) * (burst ? 3 : 0.8), vy: burst ? -Math.random() * 2.5 : Math.random() * 0.4,
-          r: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.12, s: 5 + Math.random() * 5, life: 0,
-          max: 70 + Math.random() * 40, c: shades[(Math.random() * shades.length) | 0] });
+          r: 0, vr: 0, s: 5.5 + Math.random() * 4, life: 0,
+          max: 60 + Math.random() * 35 });
       }
       if (!running) { running = true; requestAnimationFrame(tick); }
     }
-    function petal(p) {
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-      ctx.globalAlpha = Math.max(0, 1 - p.life / p.max) * 0.9;
-      ctx.fillStyle = p.c; ctx.beginPath();
-      ctx.moveTo(0, -p.s); ctx.bezierCurveTo(p.s, -p.s, p.s, p.s * 0.8, 0, p.s);
-      ctx.bezierCurveTo(-p.s, p.s * 0.8, -p.s, -p.s, 0, -p.s); ctx.fill();
-      ctx.globalAlpha *= 0.5; ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath(); ctx.ellipse(-p.s * 0.25, -p.s * 0.2, p.s * 0.18, p.s * 0.4, 0.3, 0, Math.PI * 2); ctx.fill();
+    function petal(p) {               // a nazar boncuğu (evil eye bead): navy, white, light blue, black pupil
+      var a = Math.max(0, 1 - p.life / p.max), r = p.s * Math.min(1, p.life / 8 + 0.4);
+      ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = a;
+      ctx.fillStyle = '#123A8C'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, 0, r * 0.66, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#5FB8E8'; ctx.beginPath(); ctx.arc(0, 0, r * 0.46, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#0B0F1E'; ctx.beginPath(); ctx.arc(0, 0, r * 0.24, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = a * 0.8; ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(-r * 0.42, -r * 0.45, r * 0.14, 0, 6.283); ctx.fill();
       ctx.restore();
     }
     function tick() {
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       list = list.filter(function (p) { return p.life < p.max; });
       list.forEach(function (p) {
-        p.life++; p.vy += 0.035; p.vx += Math.sin((p.life + p.s * 10) / 12) * 0.03;
+        p.life++; p.vy += 0.022; p.vx += Math.sin((p.life + p.s * 10) / 12) * 0.03;
         p.x += p.vx; p.y += p.vy; p.r += p.vr; petal(p);
       });
       if (list.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
