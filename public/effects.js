@@ -282,15 +282,31 @@
     var ripples = '';
     for (i = 0; i < 34; i++) ripples += '<rect class="ripple" style="animation-delay:' + (rnd() * 6).toFixed(1) + 's" x="' + f(rnd() * 1600) + '" y="' + f(B + 6 + rnd() * 60) + '" width="' + f(20 + rnd() * 50) + '" height="1" rx="0.5"/>';
 
-    // Bosphorus ferry (vapur), facing left, drawn at the waterline
-    var ferry = '<g id="hobb-ferry"><path class="f-hull" d="M0 -3H132L126 12H9Z"/><rect class="f-band" x="5" y="7" width="122" height="3"/>' +
-      '<rect class="f-deck" x="12" y="-15" width="110" height="12"/><rect class="f-deck" x="30" y="-25" width="76" height="10"/>';
-    for (i = 0; i < 12; i++) ferry += '<rect class="f-win" x="' + (16 + i * 8.6) + '" y="-12" width="5" height="5"/>';
-    for (i = 0; i < 7; i++) ferry += '<rect class="f-win" x="' + (35 + i * 9.5) + '" y="-22" width="5" height="4"/>';
-    ferry += '<path class="f-funnel" d="M62 -25L64 -44H75L77 -25Z"/><rect class="f-hull" x="63.4" y="-40" width="12.2" height="3"/>' +
-      '<rect class="f-funnel" x="20" y="-36" width="1.2" height="21"/><rect class="f-funnel" x="124" y="-30" width="1" height="15"/><path class="flag" d="M125 -30h8v5h-8z"/></g>';
+    // Ottoman galleon (kalyon), sailing left: bowsprit at the left, high carved stern at the right
+    function sail(x, y1, y2, w) {
+      return '<path class="s-sail" d="M' + (x - w) + ' ' + y1 + 'Q' + x + ' ' + (y1 - 3) + ' ' + (x + w) + ' ' + y1 + 'L' + f(x + w * 0.88) + ' ' + y2 + 'Q' + (x - 3) + ' ' + (y2 + 6) + ' ' + f(x - w * 0.88) + ' ' + y2 + 'Z"/>' +
+        '<rect class="s-wood" x="' + (x - w - 1) + '" y="' + (y1 - 1.5) + '" width="' + (2 * w + 2) + '" height="1.6"/>';
+    }
+    function pennant(x, y, len) { return '<path class="flag" d="M' + x + ' ' + y + 'h' + len + 'l-5 2.5 5 2.5h-' + len + 'z"/>'; }
+    var ferry = '<g id="hobb-ferry">' +
+      '<path class="s-rig" fill="none" stroke-width="0.6" d="M-30 -24L40 -98M40 -98L76 -112M76 -112L116 -84M116 -84L142 -24M40 -98L14 -6M76 -112L110 -6M76 -112L44 -6"/>' +
+      '<path class="s-wood" d="M5 -7L-31 -25L-30 -27L7 -10Z"/>' +
+      '<rect class="s-wood" x="39" y="-98" width="2.2" height="94"/><rect class="s-wood" x="75" y="-112" width="2.4" height="108"/><rect class="s-wood" x="115" y="-84" width="2" height="72"/>' +
+      sail(40, -58, -24, 18) + sail(40, -88, -62, 12) + sail(76, -66, -24, 23) + sail(76, -100, -70, 15) +
+      '<path class="s-sail" d="M129 -86L101 -26H133Z"/><rect class="s-wood" x="100" y="-87" width="1.4" height="66" transform="rotate(26 101 -54)"/>' +
+      '<path class="s-sail" d="M-26 -22L-6 -12L-4 -26Z"/>' +
+      '<path class="flag" d="M72.6 -52A7 7 0 1 0 79.4 -52A5.6 5.6 0 1 1 72.6 -52Z" transform="rotate(-90 76 -46)"/>' +
+      '<circle class="flag" cx="83" cy="-47" r="1.6"/>' +
+      pennant(41, -98, 16) + pennant(77, -112, 20) + pennant(116, -84, 13) +
+      '<rect class="s-wood" x="143" y="-36" width="1" height="16"/><path class="flag" d="M144 -36h11v8h-11z"/>' +
+      '<path class="s-hull" d="M0 -6L14 -4H108L116 -15L138 -20L142 -14Q140 4 128 10L32 12Q12 8 0 -6Z"/>' +
+      '<path class="s-trim" d="M14 -3H108L116 -14L138 -19L138.6 -16.6L117.4 -12L109.4 -0.6H14Z"/>' +
+      '<rect class="s-trim" x="20" y="5" width="104" height="1.4"/>';
+    for (i = 0; i < 9; i++) ferry += '<rect class="s-port" x="' + (26 + i * 10) + '" y="0" width="4" height="3.4"/>';
+    for (i = 0; i < 3; i++) ferry += '<rect class="s-port" x="' + (122 + i * 5) + '" y="-12" width="2.6" height="4"/>';
+    ferry += '<circle class="s-lantern" cx="141" cy="-23" r="2"/></g>';
     var wake = '';
-    for (i = 0; i < 5; i++) wake += '<rect class="wake" style="animation-delay:' + (i * 0.3) + 's" x="' + (132 + i * 14) + '" y="' + (6 + (i % 3) * 3) + '" width="' + (26 - i * 3) + '" height="1.3" rx="0.6"/>';
+    for (i = 0; i < 5; i++) wake += '<rect class="wake" style="animation-delay:' + (i * 0.3) + 's" x="' + (140 + i * 14) + '" y="' + (7 + (i % 3) * 3) + '" width="' + (26 - i * 3) + '" height="1.3" rx="0.6"/>';
 
     return '<svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The Istanbul skyline: Galata Tower, the Blue Mosque, Hagia Sophia and Maiden’s Tower">' +
       '<defs>' +
@@ -321,7 +337,7 @@
       '<g class="sky-glints">' + glints + '</g>' +
       '<g class="ripples">' + ripples + '</g>' +
       '<g class="island"><g class="l-lm">' + mt + '</g><g class="lights" fill="#FFD58A">' + mtWin + '</g></g>' +
-      '<g class="sky-ferry"><g class="ferry-reflect" transform="matrix(1 0 0 -1 0 24)"><use href="#hobb-ferry"/></g>' + ferry + '<g class="wakes">' + wake + '</g></g>' +
+      '<g class="sky-ferry"><g transform="scale(.85)"><g class="ferry-reflect" transform="matrix(1 0 0 -1 0 24)"><use href="#hobb-ferry"/></g><g class="ship-bob">' + ferry + '</g><g class="wakes">' + wake + '</g></g></g>' +
       '</svg>';
   }
   function skyline() {
