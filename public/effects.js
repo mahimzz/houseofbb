@@ -415,6 +415,84 @@
     setInterval(paint, 30000);
   }
 
+  /* ------------------------------------------------------------------ 2b. "Çay is brewing" footer */
+  // FOOTER_SCENE: 'cay' = tea-glass scene (current) · 'skyline' = Istanbul Skyline V1 (also saved on branch istanbul-skyline-v1)
+  var FOOTER_SCENE = 'cay';
+  function cayFooter() {
+    var footer = document.querySelector('.site-footer');
+    if (!footer) return;
+    var tile = '';
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 18; c++) {
+      var x = c * 96 + (r % 2) * 48, y = r * 80 + 20;
+      tile += '<use href="#cayTulip" x="' + x + '" y="' + y + '"/>';
+    }
+    var tess = '', cols = ['#2A8FA8', '#C9A24E', '#B3302A', '#1F4FA0', '#F2E6D0', '#3FA36B'];
+    for (var i = 0; i < 46; i++) {
+      var a = i * 2.39996, rr = 4 + Math.sqrt(i) * 3.9;
+      tess += '<circle cx="' + (Math.cos(a) * rr).toFixed(1) + '" cy="' + (Math.sin(a) * rr * 0.92).toFixed(1) + '" r="2.6" fill="' + cols[i % cols.length] + '"/>';
+    }
+    var glass = 'M112 88C110 118 127 148 130 163C133 176 118 192 120 208C121 221 133 229 150 229C167 229 179 221 180 208C182 192 167 176 170 163C173 148 190 118 188 88Z';
+    var art =
+      '<svg class="cay-art" viewBox="0 0 300 300" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="cayWarm" cx="50%" cy="62%" r="55%"><stop offset="0" stop-color="#FFB35C" stop-opacity=".38"/><stop offset="1" stop-color="#FFB35C" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="cayTea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8662A"/><stop offset=".35" stop-color="#B3381A"/><stop offset="1" stop-color="#6E170B"/></linearGradient>' +
+        '<linearGradient id="cayBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C46A"/><stop offset=".55" stop-color="#B8862F"/><stop offset="1" stop-color="#7A5418"/></linearGradient>' +
+        '<linearGradient id="caySaucer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D23A3A"/><stop offset="1" stop-color="#8E1C22"/></linearGradient>' +
+        '<clipPath id="cayGlass"><path d="' + glass + '"/></clipPath>' +
+      '</defs>' +
+      '<ellipse cx="150" cy="172" rx="146" ry="112" fill="url(#cayWarm)"/>' +
+      // brass tray
+      '<ellipse cx="150" cy="262" rx="138" ry="25" fill="#5E3F12"/><ellipse cx="150" cy="257" rx="138" ry="24" fill="url(#cayBrass)"/>' +
+      '<ellipse cx="150" cy="257" rx="120" ry="18" fill="none" stroke="#F3D88E" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 4"/>' +
+      '<path d="M40 252Q90 244 120 246" stroke="#FFF1C2" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      // Turkish delight on a little plate
+      '<ellipse cx="62" cy="252" rx="34" ry="8" fill="#F4EEE2"/><ellipse cx="62" cy="250" rx="28" ry="5.5" fill="#E6DCCB"/>' +
+      '<g fill="#E58AA0"><path d="M44 236l12-3 10 4v10l-12 3-10-4z"/><path d="M62 238l11-3 9 4v9l-11 3-9-4z"/><path d="M54 230l10-3 9 3v8l-10 3-9-3z" fill="#F2A7B8"/></g>' +
+      '<g fill="#FFFFFF" opacity=".85"><circle cx="50" cy="236" r=".9"/><circle cx="58" cy="233" r=".9"/><circle cx="66" cy="238" r=".9"/><circle cx="74" cy="240" r=".9"/><circle cx="60" cy="230" r=".9"/><circle cx="68" cy="231" r=".9"/></g>' +
+      // sugar cubes
+      '<g><path d="M228 236l12-4 12 4-12 4z" fill="#FFFFFF"/><path d="M228 236v12l12 4v-12z" fill="#E7E2D6"/><path d="M252 236v12l-12 4v-12z" fill="#D2CCBE"/></g>' +
+      '<g><path d="M244 246l10-3 10 3-10 3z" fill="#FFFFFF"/><path d="M244 246v10l10 3v-10z" fill="#E7E2D6"/><path d="M264 246v10l-10 3v-10z" fill="#D2CCBE"/></g>' +
+      // saucer
+      '<ellipse cx="150" cy="238" rx="64" ry="13" fill="#5A1015"/><ellipse cx="150" cy="235" rx="64" ry="12.5" fill="url(#caySaucer)"/>' +
+      '<ellipse cx="150" cy="235" rx="64" ry="12.5" fill="none" stroke="#E9C46A" stroke-width="1.6"/>' +
+      '<ellipse cx="150" cy="234" rx="40" ry="7" fill="none" stroke="#F7E7C6" stroke-opacity=".7" stroke-width="1" stroke-dasharray="1.5 3"/>' +
+      // teaspoon resting on the saucer
+      '<path d="M176 236L212 214" stroke="#D9DDE3" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="172" cy="238.5" rx="6" ry="3" fill="#C9CED6" transform="rotate(-30 172 238.5)"/>' +
+      // the tulip glass with tea
+      '<g clip-path="url(#cayGlass)"><rect x="100" y="104" width="100" height="130" fill="url(#cayTea)"/>' +
+        '<ellipse cx="150" cy="104" rx="38" ry="4" fill="#E98A47"/>' +
+        '<path d="M126 120C124 150 136 170 134 190" stroke="#FFD9A8" stroke-opacity=".35" stroke-width="5" fill="none"/></g>' +
+      '<path d="' + glass + '" fill="#FFFFFF" fill-opacity=".1" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.4"/>' +
+      '<ellipse cx="150" cy="88" rx="38" ry="4.5" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.4"/>' +
+      '<path d="M120 96C120 118 132 146 136 160" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M128 196C127 208 132 218 140 222" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      // steam
+      '<g class="cay-steam" fill="none" stroke="#FFFFFF" stroke-linecap="round">' +
+        '<path class="st s1" d="M140 80C128 66 152 56 140 40C130 27 148 18 140 4" stroke-width="3"/>' +
+        '<path class="st s2" d="M156 82C168 68 146 58 158 42C168 30 150 20 160 6" stroke-width="2.6"/>' +
+        '<path class="st s3" d="M149 84C142 72 158 64 150 50C144 40 154 30 150 18" stroke-width="2.2"/>' +
+      '</g>' +
+      '</svg>';
+    var wrap = document.createElement('div');
+    wrap.className = 'cay' + (reduce ? ' is-still' : '');
+    wrap.innerHTML =
+      '<svg class="cay-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 300"><defs>' +
+        '<g id="cayTulip"><path d="M0 26C-9 18-10 6-5-4C-3 2 0 4 0 4C0 4 3 2 5-4C10 6 9 18 0 26Z"/><path d="M0 26V40M0 34C-6 30-10 30-13 33M0 36C6 32 10 32 13 35" fill="none" stroke-width="1.4"/></g></defs>' +
+        '<g class="cay-tiles">' + tile + '</g>' +
+        '<g class="cay-lamp"><path d="M0 0V58" stroke="#C9A24E" stroke-width="1.2"/><path d="M-6 58h12l-2 8h-8z" fill="#C9A24E"/>' +
+          '<circle cy="96" r="44" fill="#FFB35C" opacity=".16"/><g transform="translate(0 96)"><circle r="30" fill="#1A2550"/>' + tess + '</g>' +
+          '<path d="M-5 126h10l-2 7h-6z" fill="#C9A24E"/></g>' +
+      '</svg>' +
+      '<div class="cay-inner">' + art +
+        '<div class="cay-text"><p class="cay-line">Pull up a cushion.<br><em>The çay is fresh.</em></p><p class="cay-time"></p></div>' +
+      '</div>';
+    footer.parentNode.insertBefore(wrap, footer);
+    var t = wrap.querySelector('.cay-time');
+    function tick() { t.textContent = 'It’s ' + istanbulTime().label + ' in Istanbul'; }
+    tick(); setInterval(tick, 30000);
+  }
+
   /* ------------------------------------------------------------------ 3. Evil-eye (nazar) cursor trail */
   function petals() {
     if (reduce) return;
@@ -465,6 +543,6 @@
   }
 
   ebru();
-  skyline();
+  if (FOOTER_SCENE === 'skyline') skyline(); else cayFooter();
   petals();
 })();
