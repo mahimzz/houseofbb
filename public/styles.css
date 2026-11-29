@@ -147,7 +147,7 @@ legend { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom
 /* ---------------------------------------------------------------- Istanbul skyline */
 .istanbul { position: relative; height: 290px; overflow: hidden; background: #13306B; }
 .istanbul svg { display: block; width: 100%; height: 100%; }
-.istanbul-time { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 15px; letter-spacing: .02em; color: rgba(255, 255, 255, .9); text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
+.istanbul-time { position: absolute; left: 0; right: 0; top: 16px; margin: 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 15px; letter-spacing: .02em; color: rgba(255, 255, 255, .9); text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
 .sky-stars, .lights, .lamps, .moon { opacity: 0; transition: opacity 1.2s; }
 .istanbul[data-sky="night"] .sky-stars { opacity: 1; }
 .istanbul[data-sky="dusk"] .sky-stars { opacity: .55; }

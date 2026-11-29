@@ -1,7 +1,7 @@
 /* House of BB: Ottoman touches.
    1. Ebru (Ottoman paper-marbling) loading screen, once per visit
    2. A living Istanbul skyline above the footer, coloured by the real time in Istanbul
-   3. A trail of evil-eye (nazar) beads that follows the cursor (or bursts on tap)
+   3. A burst of evil-eye (nazar) beads wherever you click or tap
    Everything is skipped for visitors whose device asks for reduced motion. */
 (function () {
   'use strict';
@@ -404,7 +404,7 @@
       // the sun (or crescent moon) arcs across the sky through the day
       var frac = lit ? (((t.h + 24 - 19) % 24) * 60 + t.m) / 600 : ((t.h - 5) * 60 + t.m) / 840;
       frac = Math.max(0.04, Math.min(0.96, frac));
-      var sx = 140 + frac * 1320, sy = B - 14 - Math.sin(frac * Math.PI) * 190;
+      var sx = 140 + frac * 1320, sy = B - 14 - Math.sin(frac * Math.PI) * 150;
       sunG.setAttribute('transform', 'translate(' + f(sx) + ' ' + f(sy) + ')');
       glints.setAttribute('transform', 'translate(' + f(sx) + ' 0)');
       var greeting = { night: 'The city is asleep.', dawn: 'The first ferries are leaving.', day: 'The çay is fresh.',
@@ -532,13 +532,8 @@
       });
       if (list.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
     }
-    addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var now = performance.now();
-      if (now - last > 45) { last = now; spawn(e.clientX, e.clientY, 1, false); }
-    }, { passive: true });
     addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse') spawn(e.clientX, e.clientY, 7, true);
+      spawn(e.clientX, e.clientY, 8, true);
     }, { passive: true });
   }
 
