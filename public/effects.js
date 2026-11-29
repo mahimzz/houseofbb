@@ -91,14 +91,22 @@
   }
 
   /* ------------------------------------------------------------------ 2. Istanbul skyline */
-  var SKIES = {           // [top, horizon, water, silhouette]
-    night: ['#08122C', '#1B2A57', '#0B1736', '#050B1E'],
-    dawn: ['#6F86C2', '#F6B38A', '#5E78A8', '#1A2550'],
-    day: ['#7DB9E3', '#D8EEF8', '#3F7FB0', '#13306B'],
-    golden: ['#E9A15F', '#FBD9A0', '#5E7FA3', '#2A2450'],
-    sunset: ['#5B3F7E', '#F08A5D', '#3E3E70', '#1A1638'],
-    dusk: ['#1E2457', '#9B5C86', '#20295A', '#0B1030']
+  // The historic peninsula seen across the water: Galata Tower, Süleymaniye, the Blue Mosque,
+  // Hagia Sophia, Topkapı's Tower of Justice, Maiden's Tower and the Bosphorus Bridge.
+  // Colours follow the real time in Istanbul; at night the mosques are floodlit.
+  var SKIES = {
+    night:  { top: '#050B22', mid: '#0D1A3E', hor: '#24345E', sil: '#060B1D', wt: '#0E1B3C', wb: '#040A1C', sun: '#F2EBD3', cloud: '#3A4670', cop: 0.1 },
+    dawn:   { top: '#3D4F8C', mid: '#A895BD', hor: '#F6C49C', sil: '#2A2F55', wt: '#9C94B8', wb: '#34406F', sun: '#FFE3B5', cloud: '#FAD3C4', cop: 0.7 },
+    day:    { top: '#4F93D2', mid: '#8FC0E8', hor: '#DDEFF8', sil: '#1F3966', wt: '#5E95C4', wb: '#234E80', sun: '#FFF7DA', cloud: '#FFFFFF', cop: 0.85 },
+    golden: { top: '#5D7CB5', mid: '#DDB07E', hor: '#FCE2AE', sil: '#33294A', wt: '#C9A07A', wb: '#3D4470', sun: '#FFD68E', cloud: '#FFE6C2', cop: 0.8 },
+    sunset: { top: '#2A2860', mid: '#A9557C', hor: '#F59A5F', sil: '#1C1531', wt: '#9A5E70', wb: '#272246', sun: '#FFB373', cloud: '#F4A38A', cop: 0.75 },
+    dusk:   { top: '#0B1335', mid: '#33386E', hor: '#9E6888', sil: '#0C0D25', wt: '#3B3762', wb: '#0D1230', sun: '#F2EBD3', cloud: '#5A4E7A', cop: 0.25 }
   };
+  function hexRGB(c) { c = c.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, t) {
+    var x = hexRGB(a), y = hexRGB(b);
+    return '#' + x.map(function (v, i) { var n = Math.round(v + (y[i] - v) * t).toString(16); return n.length < 2 ? '0' + n : n; }).join('');
+  }
   function istanbulTime() {
     var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hour12: false })
       .formatToParts(new Date());
@@ -114,66 +122,206 @@
     if (h < 19) return 'sunset';
     return 'dusk';
   }
-  function minaret(x, base, h, w) {
-    return '<rect x="' + (x - w / 2) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '"/>' +
-      '<path d="M' + (x - w * 0.75) + ' ' + (base - h) + ' L' + x + ' ' + (base - h - w * 4.2) + ' L' + (x + w * 0.75) + ' ' + (base - h) + 'Z"/>' +
-      '<rect x="' + (x - w * 0.9) + '" y="' + (base - h * 0.62) + '" width="' + w * 1.8 + '" height="5"/>' +
-      '<rect x="' + (x - w * 0.9) + '" y="' + (base - h * 0.85) + '" width="' + w * 1.8 + '" height="4"/>';
+
+  // ---- drawing helpers (all coordinates in a 1600 x 300 scene, shoreline at y = B)
+  var B = 232;
+  function f(n) { return Math.round(n * 10) / 10; }
+  function P(d, cls) { return '<path' + (cls ? ' class="' + cls + '"' : '') + ' d="' + d + '"/>'; }
+  function rect(x, y, w, h, cls) { return P('M' + f(x) + ' ' + f(y) + 'h' + f(w) + 'v' + f(h) + 'h' + f(-w) + 'Z', cls); }
+  function alem(x, y, s) {            // the brass finial with an upturned crescent on every dome and spire
+    s = s || 1;
+    return rect(x - 0.7 * s, y - 9 * s, 1.4 * s, 9 * s) + '<circle cx="' + f(x) + '" cy="' + f(y - 6 * s) + '" r="' + f(1.6 * s) + '"/>' +
+      P('M' + f(x - 3.4 * s) + ' ' + f(y - 14 * s) + 'A' + f(3.6 * s) + ' ' + f(3.6 * s) + ' 0 0 0 ' + f(x + 3.4 * s) + ' ' + f(y - 14 * s) +
+        'A' + f(3 * s) + ' ' + f(2.6 * s) + ' 0 0 1 ' + f(x - 3.4 * s) + ' ' + f(y - 14 * s) + 'Z');
   }
-  function dome(x, base, r, finial) {
-    return '<path d="M' + (x - r) + ' ' + base + ' A' + r + ' ' + r * 0.92 + ' 0 0 1 ' + (x + r) + ' ' + base + 'Z"/>' +
-      (finial ? '<rect x="' + (x - 2) + '" y="' + (base - r * 0.92 - 16) + '" width="4" height="18"/>' : '') +
-      '<rect x="' + (x - r - 6) + '" y="' + base + '" width="' + (2 * r + 12) + '" height="40"/>';
+  function dome(cx, base, r, k, drum, fin) {
+    var y = base - drum, s = drum ? rect(cx - r * 0.9, y, r * 1.8, drum + 1) : '';
+    s += P('M' + f(cx - r) + ' ' + f(y + 0.5) + 'A' + f(r) + ' ' + f(r * k) + ' 0 0 1 ' + f(cx + r) + ' ' + f(y + 0.5) + 'Z');
+    return s + (fin ? alem(cx, y - r * k + 1, r > 30 ? 1.3 : 0.8) : '');
   }
+  function half(cx, base, r, k, side) {   // a semi-dome stepping down from the main dome
+    return P('M' + f(cx) + ' ' + f(base) + 'V' + f(base - r * k) + 'A' + f(r) + ' ' + f(r * k) + ' 0 0 ' + (side > 0 ? 1 : 0) + ' ' + f(cx + side * r) + ' ' + f(base) + 'Z');
+  }
+  function minaret(x, base, h, w, n) {     // pencil minaret: plinth, shaft, balconies (şerefe), lead spire
+    var top = base - h, s = rect(x - w * 0.8, base - h * 0.14, w * 1.6, h * 0.14) + rect(x - w / 2, top, w, h);
+    for (var k = 0; k < n; k++) {
+      var y = top + h * (0.12 + k * 0.17);
+      s += P('M' + f(x - w / 2) + ' ' + f(y + 6) + 'L' + f(x - w * 1.15) + ' ' + f(y + 1) + 'V' + f(y - 1.5) + 'H' + f(x + w * 1.15) + 'V' + f(y + 1) + 'L' + f(x + w / 2) + ' ' + f(y + 6) + 'Z');
+      s += rect(x - w * 1.08, y - 4.6, w * 2.16, 1.3);
+    }
+    s += P('M' + f(x - w * 0.62) + ' ' + f(top + 0.5) + 'L' + f(x) + ' ' + f(top - w * 5) + 'L' + f(x + w * 0.62) + ' ' + f(top + 0.5) + 'Z');
+    return s + alem(x, top - w * 5 + 2, 0.6);
+  }
+  function cypress(x, base, h, w) {
+    w = w || 6;
+    return P('M' + f(x - w * 0.45) + ' ' + base + 'C' + f(x - w) + ' ' + f(base - h * 0.45) + ' ' + f(x - w * 0.3) + ' ' + f(base - h * 0.93) + ' ' + f(x) + ' ' + f(base - h) +
+      'C' + f(x + w * 0.3) + ' ' + f(base - h * 0.93) + ' ' + f(x + w) + ' ' + f(base - h * 0.45) + ' ' + f(x + w * 0.45) + ' ' + base + 'Z');
+  }
+  function tree(x, base, r) {
+    return rect(x - 1.2, base - r, 2.4, r) + '<circle cx="' + f(x) + '" cy="' + f(base - r * 1.5) + '" r="' + f(r) + '"/>' +
+      '<circle cx="' + f(x - r * 0.75) + '" cy="' + f(base - r * 1.05) + '" r="' + f(r * 0.75) + '"/>' +
+      '<circle cx="' + f(x + r * 0.8) + '" cy="' + f(base - r * 1.1) + '" r="' + f(r * 0.7) + '"/>';
+  }
+  var seed = 11;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var wins = '';
+  function house(x, ground, w, h, lit) {     // Ottoman-era townhouse with a hipped tile roof
+    var top = ground - h, s = rect(x, top, w, B - top + 2);
+    s += P('M' + f(x - 1.5) + ' ' + f(top + 0.5) + 'L' + f(x + w * 0.22) + ' ' + f(top - w * 0.28) + 'H' + f(x + w * 0.78) + 'L' + f(x + w + 1.5) + ' ' + f(top + 0.5) + 'Z');
+    if (rnd() > 0.55) s += rect(x + w * 0.7, top - w * 0.28 - 5, 2.4, 7);
+    if (lit) for (var fl = 0; fl < Math.floor(h / 11); fl++) for (var c = 0; c < Math.floor(w / 9); c++) {
+      if (rnd() > 0.4) continue;
+      wins += '<rect class="win" style="animation-delay:' + (rnd() * 6).toFixed(1) + 's" x="' + f(x + 3 + c * 9) + '" y="' + f(top + 4 + fl * 11) + '" width="3.2" height="4.4"/>';
+    }
+    return s;
+  }
+  function hillY(x) { return B - 8 - 54 * Math.exp(-Math.pow((x - 215) / 170, 2)); }
+
   function skylineSVG() {
-    var b = 176, s = '';
-    // left: a grand mosque with six minarets and cascading domes
-    [[300, 64], [240, 34], [360, 34], [205, 20], [395, 20]].forEach(function (d, i) { s += dome(d[0], b - (i ? 0 : 24), d[1], i === 0); });
-    s += '<rect x="180" y="' + (b - 24) + '" width="240" height="30"/>';
-    [130, 180, 245, 355, 420, 470].forEach(function (x, i) { s += minaret(x, b + 4, i === 0 || i === 5 ? 96 : 118, 9); });
-    // centre: Galata-style tower with a conical cap
-    s += '<rect x="700" y="' + (b - 112) + '" width="44" height="122"/>' +
-         '<rect x="694" y="' + (b - 124) + '" width="56" height="14"/>' +
-         '<path d="M692 ' + (b - 124) + ' L722 ' + (b - 170) + ' L752 ' + (b - 124) + 'Z"/>';
-    // rooftops of the old city
-    for (var i = 0; i < 26; i++) {
-      var x = 520 + i * 34, h = 18 + ((i * 37) % 30);
-      if (x > 680 && x < 760) continue;
-      s += '<rect x="' + x + '" y="' + (b - h) + '" width="30" height="' + (h + 10) + '"/>' +
-           '<path d="M' + (x - 2) + ' ' + (b - h) + ' L' + (x + 15) + ' ' + (b - h - 12) + ' L' + (x + 32) + ' ' + (b - h) + 'Z"/>';
+    var far = '', mid = '', near = '', lm = '', i, x;
+    wins = ''; seed = 11;
+
+    // FAR: European ridge with Süleymaniye, Asian shore with the Bosphorus Bridge
+    far += P('M0 ' + B + 'V' + (B - 46) + 'C150 ' + (B - 56) + ' 320 ' + (B - 66) + ' 470 ' + (B - 70) + 'C580 ' + (B - 70) + ' 660 ' + (B - 48) + ' 760 ' + (B - 22) + 'L800 ' + B + 'Z');
+    x = 470;
+    far += rect(x - 52, B - 92, 104, 26) + half(x - 30, B - 90, 30, 0.7, -1) + half(x + 30, B - 90, 30, 0.7, 1) + dome(x, B - 100, 34, 0.85, 8, true);
+    [-62, -48, 48, 62].forEach(function (dx, j) { far += minaret(x + dx, B - 66, j % 3 ? 96 : 84, 6, j % 3 ? 3 : 2); });
+    far += P('M1120 ' + B + 'C1210 ' + (B - 18) + ' 1300 ' + (B - 12) + ' 1380 ' + (B - 26) + 'C1460 ' + (B - 40) + ' 1540 ' + (B - 30) + ' 1600 ' + (B - 42) + 'V' + B + 'Z');
+    for (i = 0; i < 26; i++) { x = 1140 + i * 17 + rnd() * 6; far += rect(x, B - 18 - rnd() * 16 - (x > 1380 ? 14 : 0), 10 + rnd() * 6, 40); }
+    far += rect(1388, B - 96, 5, 82) + rect(1400, B - 96, 5, 82) + rect(1386, B - 70, 21, 3) + rect(1386, B - 40, 21, 3);
+    far += rect(1350, B - 34, 260, 4);
+    var cable = '<path class="bridge" d="M1300 ' + (B - 32) + ' Q1350 ' + (B - 60) + ' 1396 ' + (B - 96) + ' Q1500 ' + (B - 34) + ' 1606 ' + (B - 96) + '" fill="none" stroke-width="1.6"/>';
+    for (i = 0; i < 18; i++) { x = 1404 + i * 11; var cy = B - 96 + 62 * (1 - Math.pow((x - 1501) / 101, 2)); cable += rect(x, cy, 0.8, (B - 34) - cy); }
+
+    // MID: back row of Galata houses, the far minarets of each mosque
+    for (x = -10; x < 430; x += 20 + rnd() * 12) { var w = 16 + rnd() * 12; mid += house(x, hillY(x + w / 2) - 16, w, 14 + rnd() * 16, true); }
+    mid += minaret(640 - 242, B, 150, 8.5, 2) + minaret(640 - 128, B, 166, 9, 3) + minaret(640 + 128, B, 166, 9, 3);
+    mid += minaret(990 - 150, B, 140, 9, 1) + minaret(990 + 190, B, 134, 8.5, 1);
+    mid += tree(1190, B - 40, 12) + tree(1330, B - 30, 14) + tree(1268, B - 46, 11);
+
+    // NEAR: Galata hill and tower
+    var hill = 'M-10 ' + B;
+    for (x = -10; x <= 470; x += 10) hill += 'L' + x + ' ' + f(hillY(x));
+    near += P(hill + 'L470 ' + B + 'Z');
+    for (x = -6; x < 440; x += 18 + rnd() * 10) {
+      if (x > 186 && x < 240) continue;
+      var hw = 15 + rnd() * 10; near += house(x, hillY(x + hw / 2) + 2, hw, 12 + rnd() * 14, true);
     }
-    // right: a great dome with four minarets
-    s += dome(1180, b - 34, 86, true) + dome(1080, b - 6, 38, false) + dome(1280, b - 6, 38, false);
-    s += '<rect x="1060" y="' + (b - 40) + '" width="240" height="44"/>';
-    [1050, 1110, 1250, 1310].forEach(function (x) { s += minaret(x, b + 4, 112, 9); });
-    for (i = 0; i < 6; i++) s += dome(1360 + i * 40, b, 14 + (i % 2) * 5, false);
-    // lit windows (only visible at night)
-    var win = '';
-    for (i = 0; i < 40; i++) {
-      var wx = 530 + ((i * 97) % 820), wy = b - 8 - ((i * 13) % 18);
-      win += '<rect class="sky-win" style="animation-delay:' + ((i * 0.37) % 4).toFixed(2) + 's" x="' + wx + '" y="' + wy + '" width="5" height="6"/>';
-    }
+    x = 215; var g = hillY(x) - 2;
+    lm += P('M' + (x - 20) + ' ' + g + 'L' + (x - 17) + ' ' + (g - 92) + 'H' + (x + 17) + 'L' + (x + 20) + ' ' + g + 'Z');
+    lm += rect(x - 22, g - 104, 44, 13) + rect(x - 24, g - 106, 48, 3) + rect(x - 16, g - 122, 32, 17);
+    lm += P('M' + (x - 19) + ' ' + (g - 121) + 'L' + x + ' ' + (g - 168) + 'L' + (x + 19) + ' ' + (g - 121) + 'Z') + alem(x, g - 166, 0.9);
+    for (i = 0; i < 4; i++) wins += '<rect class="win" x="' + (x - 2) + '" y="' + (g - 80 + i * 18) + '" width="4" height="7" rx="2"/>';
+    for (i = 0; i < 5; i++) wins += '<rect class="win" x="' + (x - 13 + i * 6) + '" y="' + (g - 118) + '" width="3" height="8" rx="1.5"/>';
+
+    // The Blue Mosque (Sultan Ahmed): cascading domes, six minarets
+    x = 640;
+    lm += rect(x - 252, B - 26, 112, 27);
+    for (i = 0; i < 6; i++) lm += dome(x - 243 + i * 19, B - 26, 8, 0.8, 0, false);
+    lm += rect(x - 130, B - 46, 260, 47) + dome(x - 110, B - 46, 15, 0.9, 5, true) + dome(x + 110, B - 46, 15, 0.9, 5, true);
+    lm += rect(x - 98, B - 60, 196, 15) + dome(x - 82, B - 60, 15, 0.85, 3, true) + dome(x + 82, B - 60, 15, 0.85, 3, true);
+    lm += rect(x - 46, B - 96, 92, 38) + half(x - 44, B - 60, 46, 0.76, -1) + half(x + 44, B - 60, 46, 0.76, 1);
+    [-50, 50].forEach(function (dx) { lm += rect(x + dx - 5, B - 106, 10, 48) + dome(x + dx, B - 106, 6, 1.2, 0, true); });
+    lm += dome(x, B - 92, 50, 0.9, 10, true);
+    lm += minaret(x - 258, B, 150, 8.5, 2) + minaret(x - 142, B, 168, 9, 3) + minaret(x + 142, B, 168, 9, 3);
+    for (i = 0; i < 9; i++) wins += '<rect class="win soft" x="' + (x - 40 + i * 10) + '" y="' + (B - 100) + '" width="3.4" height="6" rx="1.7"/>';
+
+    // Hagia Sophia: low wide dome on a ribbed drum, massive buttresses, four minarets
+    x = 990;
+    lm += rect(x - 140, B - 58, 280, 59) + rect(x - 176, B - 30, 40, 31) + rect(x + 136, B - 36, 50, 37);
+    lm += P('M' + (x - 116) + ' ' + B + 'V' + (B - 98) + 'L' + (x - 104) + ' ' + (B - 104) + 'H' + (x - 82) + 'V' + B + 'Z');
+    lm += P('M' + (x + 82) + ' ' + B + 'V' + (B - 104) + 'H' + (x + 104) + 'L' + (x + 116) + ' ' + (B - 98) + 'V' + B + 'Z');
+    lm += half(x - 40, B - 76, 74, 0.42, -1) + half(x + 40, B - 76, 74, 0.42, 1);
+    lm += dome(x - 96, B - 58, 16, 0.6, 0, false) + dome(x + 96, B - 58, 16, 0.6, 0, false);
+    lm += rect(x - 76, B - 100, 152, 30) + rect(x - 84, B - 74, 168, 18);
+    for (i = 0; i < 11; i++) lm += rect(x - 67 + i * 13, B - 114, 4, 16);
+    lm += rect(x - 64, B - 112, 128, 14) + dome(x, B - 112, 66, 0.46, 0, true);
+    lm += minaret(x - 168, B, 152, 12, 2) + minaret(x + 166, B, 146, 10, 1);
+    for (i = 0; i < 10; i++) wins += '<rect class="win soft" x="' + (x - 58 + i * 12.4) + '" y="' + (B - 108) + '" width="3.4" height="6" rx="1.7"/>';
+
+    // Sultanahmet gardens
+    near += cypress(800, B, 74) + cypress(814, B, 58) + cypress(1196, B, 66) + cypress(1210, B, 52) + tree(368, B, 9) + tree(862 - 50, B, 10);
+    near += cypress(500, B, 46, 5) + cypress(388, B, 40, 5);
+
+    // Topkapı Palace: the Tower of Justice, domed kitchens with their chimneys, cypress groves
+    x = 1250;
+    near += P('M1170 ' + B + 'V' + (B - 30) + 'C1230 ' + (B - 44) + ' 1300 ' + (B - 42) + ' 1340 ' + (B - 30) + 'L1372 ' + B + 'Z');
+    lm += rect(x - 10, B - 128, 20, 96) + rect(x - 13, B - 140, 26, 13) + rect(x - 14, B - 141, 28, 2.5);
+    lm += P('M' + (x - 14) + ' ' + (B - 140) + 'L' + x + ' ' + (B - 184) + 'L' + (x + 14) + ' ' + (B - 140) + 'Z') + alem(x, B - 182, 0.8);
+    for (i = 0; i < 3; i++) wins += '<rect class="win" x="' + (x - 9 + i * 7) + '" y="' + (B - 137) + '" width="3" height="7" rx="1.5"/>';
+    near += rect(1270, B - 52, 74, 20);
+    for (i = 0; i < 5; i++) { near += dome(1278 + i * 15, B - 52, 7, 0.9, 0, false) + rect(1284 + i * 15, B - 68, 3.2, 14); }
+    near += cypress(1226, B - 38, 50) + cypress(1294, B - 50, 40, 5) + cypress(1356, B - 6, 48);
+
+    // the shore promenade with lamp posts
+    near += rect(-10, B - 6, 1388, 8);
+    var lamps = '';
+    for (x = 30; x < 1360; x += 58) { near += rect(x - 0.7, B - 18, 1.4, 14) + rect(x - 2, B - 20, 4, 2.6); lamps += '<circle cx="' + x + '" cy="' + (B - 19) + '" r="7"/>'; }
+
+    // Maiden's Tower, on its rock in the water
+    var mt = P('M1404 ' + (B + 16) + 'Q1410 ' + (B + 4) + ' 1440 ' + (B + 4) + 'H1494 Q1512 ' + (B + 6) + ' 1518 ' + (B + 16) + 'Z');
+    mt += rect(1424, B - 12, 76, 18) + rect(1430, B - 22, 22, 11) + dome(1441, B - 22, 8, 0.8, 0, false);
+    mt += rect(1472, B - 72, 22, 62) + rect(1469, B - 80, 28, 8) + rect(1467, B - 82, 32, 2.5) + rect(1475, B - 96, 16, 15);
+    mt += P('M1474 ' + (B - 95) + 'Q1483 ' + (B - 118) + ' 1492 ' + (B - 95) + 'Z') + alem(1483, B - 112, 0.6);
+    mt += rect(1495, B - 30, 1, 22) + '<path class="flag" d="M1496 ' + (B - 30) + 'h9v6h-9z"/>';
+    var mtWin = '<rect class="win" x="1478" y="' + (B - 76) + '" width="10" height="4"/><rect class="win" x="1479" y="' + (B - 92) + '" width="8" height="6" rx="3"/>' +
+      '<rect class="win" x="1432" y="' + (B - 6) + '" width="4" height="5"/><rect class="win" x="1444" y="' + (B - 6) + '" width="4" height="5"/><rect class="win" x="1456" y="' + (B - 6) + '" width="4" height="5"/>';
+
+    // sky details
     var stars = '';
-    for (i = 0; i < 60; i++) {
-      stars += '<circle class="sky-star" style="animation-delay:' + ((i * 0.53) % 5).toFixed(2) + 's" cx="' + ((i * 241) % 1440) + '" cy="' + (8 + (i * 47) % 110) + '" r="' + (i % 4 ? 1.1 : 1.8) + '"/>';
-    }
-    var ripples = '';
-    for (i = 0; i < 18; i++) ripples += '<rect class="sky-ripple" style="animation-delay:' + (i * 0.4).toFixed(1) + 's" x="' + ((i * 167) % 1400) + '" y="' + (196 + (i * 11) % 34) + '" width="' + (40 + (i * 23) % 60) + '" height="2" rx="1"/>';
+    for (i = 0; i < 90; i++) stars += '<circle class="sky-star" style="animation-delay:' + (rnd() * 5).toFixed(1) + 's" cx="' + f(rnd() * 1600) + '" cy="' + f(6 + rnd() * 140) + '" r="' + (rnd() > 0.85 ? 1.5 : 0.8) + '"/>';
+    var clouds = '';
+    [[260, 52, 90], [720, 34, 120], [1120, 66, 80], [1420, 40, 110]].forEach(function (c, j) {
+      clouds += '<g class="cloud c' + j + '"><ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="' + c[2] + '" ry="7"/><ellipse cx="' + (c[0] + c[2] * 0.25) + '" cy="' + (c[1] - 5) + '" rx="' + c[2] * 0.45 + '" ry="7"/><ellipse cx="' + (c[0] - c[2] * 0.3) + '" cy="' + (c[1] + 3) + '" rx="' + c[2] * 0.5 + '" ry="4"/></g>';
+    });
     var gulls = '';
-    for (i = 0; i < 3; i++) gulls += '<path class="sky-gull g' + i + '" d="M0 0 q7 -7 14 0 q7 -7 14 0" fill="none" stroke-width="2.2" stroke-linecap="round"/>';
-    return '<svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Istanbul skyline">' +
-      '<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-top"/><stop offset="1" class="sky-hor"/></linearGradient></defs>' +
-      '<rect width="1440" height="240" fill="url(#skyG)"/>' +
+    for (i = 0; i < 4; i++) gulls += '<g class="gull g' + i + '"><path fill="none" stroke-width="1.6" stroke-linecap="round" d="M-9 0Q-5 -5 0 0Q5 -5 9 0">' +
+      '<animate attributeName="d" dur="' + (0.7 + i * 0.12).toFixed(2) + 's" repeatCount="indefinite" values="M-9 0Q-5 -5 0 0Q5 -5 9 0;M-9 3Q-5 -1 0 0Q5 -1 9 3;M-9 0Q-5 -5 0 0Q5 -5 9 0"/></path></g>';
+    var glints = '';
+    for (i = 0; i < 16; i++) glints += '<rect class="glint" style="animation-delay:' + (rnd() * 3).toFixed(1) + 's" x="' + f((rnd() - 0.5) * (10 + i * 4) - (6 + i * 1.5)) + '" y="' + f(B + 4 + i * 4) + '" width="' + f(12 + i * 3 + rnd() * 10) + '" height="1.4" rx="0.7"/>';
+    var ripples = '';
+    for (i = 0; i < 34; i++) ripples += '<rect class="ripple" style="animation-delay:' + (rnd() * 6).toFixed(1) + 's" x="' + f(rnd() * 1600) + '" y="' + f(B + 6 + rnd() * 60) + '" width="' + f(20 + rnd() * 50) + '" height="1" rx="0.5"/>';
+
+    // Bosphorus ferry (vapur), facing left, drawn at the waterline
+    var ferry = '<g id="hobb-ferry"><path class="f-hull" d="M0 -3H132L126 12H9Z"/><rect class="f-band" x="5" y="7" width="122" height="3"/>' +
+      '<rect class="f-deck" x="12" y="-15" width="110" height="12"/><rect class="f-deck" x="30" y="-25" width="76" height="10"/>';
+    for (i = 0; i < 12; i++) ferry += '<rect class="f-win" x="' + (16 + i * 8.6) + '" y="-12" width="5" height="5"/>';
+    for (i = 0; i < 7; i++) ferry += '<rect class="f-win" x="' + (35 + i * 9.5) + '" y="-22" width="5" height="4"/>';
+    ferry += '<path class="f-funnel" d="M62 -25L64 -44H75L77 -25Z"/><rect class="f-hull" x="63.4" y="-40" width="12.2" height="3"/>' +
+      '<rect class="f-funnel" x="20" y="-36" width="1.2" height="21"/><rect class="f-funnel" x="124" y="-30" width="1" height="15"/><path class="flag" d="M125 -30h8v5h-8z"/></g>';
+    var wake = '';
+    for (i = 0; i < 5; i++) wake += '<rect class="wake" style="animation-delay:' + (i * 0.3) + 's" x="' + (132 + i * 14) + '" y="' + (6 + (i % 3) * 3) + '" width="' + (26 - i * 3) + '" height="1.3" rx="0.6"/>';
+
+    return '<svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The Istanbul skyline: Galata Tower, the Blue Mosque, Hagia Sophia and Maiden’s Tower">' +
+      '<defs>' +
+        '<linearGradient id="hobbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="0.62"/><stop offset="1"/></linearGradient>' +
+        '<linearGradient id="hobbWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient>' +
+        '<linearGradient id="hobbHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="0"/><stop offset="1" stop-opacity="0.55"/></linearGradient>' +
+        '<linearGradient id="hobbFlood" gradientUnits="userSpaceOnUse" x1="0" y1="' + B + '" x2="0" y2="' + (B - 200) + '"><stop offset="0" stop-color="#E7AE62"/><stop offset="0.4" stop-color="#9A6A45"/><stop offset="1" stop-color="#3B2A33"/></linearGradient>' +
+        '<radialGradient id="hobbGlow"><stop offset="0" stop-opacity="0.75"/><stop offset="0.35" stop-opacity="0.22"/><stop offset="1" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="hobbLamp"><stop offset="0" stop-color="#FFE2A0" stop-opacity="0.95"/><stop offset="1" stop-color="#FFB85C" stop-opacity="0"/></radialGradient>' +
+        '<filter id="hobbBlur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>' +
+        '<filter id="hobbRipple" filterUnits="userSpaceOnUse" x="0" y="' + B + '" width="1600" height="' + (300 - B) + '"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+        '<mask id="hobbMoon"><circle r="15" fill="#fff"/><circle cx="7" cy="-5" r="13" fill="#000"/></mask>' +
+        '<clipPath id="hobbSea"><rect y="' + B + '" width="1600" height="' + (300 - B) + '"/></clipPath>' +
+      '</defs>' +
+      '<rect width="1600" height="300" fill="url(#hobbSky)"/>' +
       '<g class="sky-stars" fill="#FFF6DA">' + stars + '</g>' +
-      '<circle class="sky-sun" r="26"/>' +
+      '<g class="sky-sun"><circle class="sun-glow" r="130" fill="url(#hobbGlow)"/><circle class="sun-disc" r="17"/><circle class="moon" r="15" mask="url(#hobbMoon)"/></g>' +
+      '<g class="sky-clouds" filter="url(#hobbBlur)">' + clouds + '</g>' +
       '<g class="sky-gulls">' + gulls + '</g>' +
-      '<g class="sky-city">' + s + '</g>' +
-      '<g class="sky-lights" fill="#FFD27A">' + win + '</g>' +
-      '<rect class="sky-water" y="186" width="1440" height="54"/>' +
-      '<g class="sky-ripples">' + ripples + '</g>' +
-      '<g class="sky-ferry"><path d="M0 0 H86 L78 12 H8 Z" class="ferry-hull"/><rect x="14" y="-12" width="56" height="12" class="ferry-deck"/>' +
-      '<rect x="22" y="-9" width="6" height="5" class="ferry-win"/><rect x="34" y="-9" width="6" height="5" class="ferry-win"/><rect x="46" y="-9" width="6" height="5" class="ferry-win"/>' +
-      '<rect x="44" y="-26" width="9" height="14" class="ferry-funnel"/></g>' +
+      '<g id="hobb-land"><g class="l-far">' + far + cable + '</g>' +
+        '<rect class="haze" y="' + (B - 90) + '" width="1600" height="90" fill="url(#hobbHaze)"/>' +
+        '<g class="l-mid">' + mid + '</g><g class="l-near">' + near + '</g><g class="l-lm">' + lm + '</g></g>' +
+      '<g class="lights" fill="#FFD58A">' + wins + '</g>' +
+      '<g class="lamps" fill="url(#hobbLamp)">' + lamps + '</g>' +
+      '<rect class="sea" y="' + B + '" width="1600" height="' + (300 - B) + '" fill="url(#hobbWater)"/>' +
+      '<g clip-path="url(#hobbSea)"><g class="reflection" filter="url(#hobbRipple)"><g transform="matrix(1 0 0 -1 0 ' + (2 * B) + ')"><use href="#hobb-land"/><g class="l-lm">' + mt + '</g></g></g></g>' +
+      '<rect class="shoreline" y="' + (B - 1) + '" width="1600" height="1.5"/>' +
+      '<g class="sky-glints">' + glints + '</g>' +
+      '<g class="ripples">' + ripples + '</g>' +
+      '<g class="island"><g class="l-lm">' + mt + '</g><g class="lights" fill="#FFD58A">' + mtWin + '</g></g>' +
+      '<g class="sky-ferry"><g class="ferry-reflect" transform="matrix(1 0 0 -1 0 24)"><use href="#hobb-ferry"/></g>' + ferry + '<g class="wakes">' + wake + '</g></g>' +
       '</svg>';
   }
   function skyline() {
@@ -183,24 +331,32 @@
     wrap.className = 'istanbul' + (reduce ? ' is-still' : '');
     wrap.innerHTML = skylineSVG() + '<p class="istanbul-time"></p>';
     footer.parentNode.insertBefore(wrap, footer);
-    var stops = wrap.querySelectorAll('stop'), city = wrap.querySelector('.sky-city'), water = wrap.querySelector('.sky-water');
-    var sun = wrap.querySelector('.sky-sun'), label = wrap.querySelector('.istanbul-time');
+    var q = function (s) { return wrap.querySelectorAll(s); };
+    var sky = q('#hobbSky stop'), water = q('#hobbWater stop'), haze = q('#hobbHaze stop'), glow = q('#hobbGlow stop');
+    var sunG = wrap.querySelector('.sky-sun'), label = wrap.querySelector('.istanbul-time'), glints = wrap.querySelector('.sky-glints');
     function paint() {
-      var t = istanbulTime(), mode = skyFor(t.h), c = SKIES[mode];
-      stops[0].setAttribute('stop-color', c[0]); stops[1].setAttribute('stop-color', c[1]);
-      water.setAttribute('fill', c[2]); city.setAttribute('fill', c[3]);
+      var t = istanbulTime(), mode = skyFor(t.h), c = SKIES[mode], lit = mode === 'night' || mode === 'dusk';
+      sky[0].setAttribute('stop-color', c.top); sky[1].setAttribute('stop-color', c.mid); sky[2].setAttribute('stop-color', c.hor);
+      water[0].setAttribute('stop-color', c.wt); water[1].setAttribute('stop-color', c.wb);
+      haze[0].setAttribute('stop-color', c.hor); haze[1].setAttribute('stop-color', c.hor);
+      glow.forEach(function (s) { s.setAttribute('stop-color', c.sun); });
+      q('.l-far').forEach(function (g) { g.setAttribute('fill', mix(c.sil, c.hor, 0.6)); });
+      q('.bridge').forEach(function (g) { g.setAttribute('stroke', mix(c.sil, c.hor, 0.6)); });
+      q('.l-mid').forEach(function (g) { g.setAttribute('fill', mix(c.sil, c.hor, 0.3)); });
+      q('.l-near').forEach(function (g) { g.setAttribute('fill', c.sil); });
+      q('.l-lm').forEach(function (g) { g.setAttribute('fill', lit ? 'url(#hobbFlood)' : c.sil); });
+      wrap.style.setProperty('--cloud', c.cloud); wrap.style.setProperty('--cloud-op', c.cop);
+      wrap.style.setProperty('--sun', c.sun); wrap.style.setProperty('--sil', c.sil); wrap.style.setProperty('--hor', c.hor);
       wrap.setAttribute('data-sky', mode);
-      // sun by day, moon by night, moving across the sky
-      var night = mode === 'night' || mode === 'dusk';
-      var frac = night ? (((t.h + 24 - 19) % 24) * 60 + t.m) / (10 * 60) : ((t.h - 5) * 60 + t.m) / (14 * 60);
-      frac = Math.max(0, Math.min(1, frac));
-      sun.setAttribute('cx', (120 + frac * 1200).toFixed(0));
-      sun.setAttribute('cy', (150 - Math.sin(frac * Math.PI) * 110).toFixed(0));
-      sun.setAttribute('fill', night ? '#F4ECD2' : mode === 'day' ? '#FFF3C4' : '#FFC27A');
-      var greeting = mode === 'night' ? 'The city is asleep.' : mode === 'dawn' ? 'The first ferries are leaving.' :
-        mode === 'day' ? 'The çay is fresh.' : mode === 'golden' ? 'The Bosphorus is turning gold.' :
-        mode === 'sunset' ? 'Sunset over the Golden Horn.' : 'The lamps are coming on.';
-      label.textContent = 'It’s ' + t.label + ' in Istanbul. ' + greeting;
+      // the sun (or crescent moon) arcs across the sky through the day
+      var frac = lit ? (((t.h + 24 - 19) % 24) * 60 + t.m) / 600 : ((t.h - 5) * 60 + t.m) / 840;
+      frac = Math.max(0.04, Math.min(0.96, frac));
+      var sx = 140 + frac * 1320, sy = B - 14 - Math.sin(frac * Math.PI) * 190;
+      sunG.setAttribute('transform', 'translate(' + f(sx) + ' ' + f(sy) + ')');
+      glints.setAttribute('transform', 'translate(' + f(sx) + ' 0)');
+      var greeting = { night: 'The city is asleep.', dawn: 'The first ferries are leaving.', day: 'The çay is fresh.',
+        golden: 'The Bosphorus is turning gold.', sunset: 'Sunset over the Golden Horn.', dusk: 'The lamps are coming on.' }[mode];
+      label.textContent = 'It’s ' + t.label + ' in Istanbul · ' + greeting;
     }
     paint();
     setInterval(paint, 30000);
