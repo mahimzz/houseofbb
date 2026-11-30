@@ -144,6 +144,23 @@ legend { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom
 #ebru-loader.is-done { opacity: 0; pointer-events: none; }
 .ebru-seen #ebru-loader { display: none; }
 
+/* ---------------------------------------------------------------- Intro: gold calligraphy */
+#ebru-loader.calli { background: radial-gradient(ellipse at 50% 45%, #FBF7EE 0%, #F4ECDD 70%, #EDE2CE 100%); }
+#ebru-loader.calli canvas, #ebru-loader.calli > p { display: none; }
+.calli-wrap { position: relative; width: min(86vw, 820px); text-align: center; }
+.calli-svg { width: 100%; height: auto; overflow: visible; }
+.cg { fill: url(#calliGold); fill-opacity: 0; stroke: #B8862F; stroke-width: .7; stroke-linejoin: round; }
+.calli-swash { fill: none; stroke: #C79A3B; stroke-width: 1.6; stroke-linecap: round; }
+.calli-orn { fill: #C79A3B; opacity: 0; }
+#ebru-loader .calli-tag { margin: 6px 0 0; text-shadow: none; transition: none; font-weight: 500; font-family: var(--sans, Inter, sans-serif); font-size: clamp(11px, 1.4vw, 13px); letter-spacing: .32em; text-transform: uppercase; color: #8C6420; opacity: 0; transform: translateY(6px); }
+.calli-shine { opacity: 0; }
+@keyframes calliDraw { to { stroke-dashoffset: 0; } }
+@media (max-width: 600px) { .calli-wrap { width: 94vw; } }
+@keyframes calliFill { to { fill-opacity: 1; stroke-width: .3; } }
+@keyframes calliFade { to { opacity: 1; } }
+@keyframes calliRise { to { opacity: 1; transform: none; } }
+@keyframes calliShine { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 1; transform: translateX(860px); } }
+
 /* ---------------------------------------------------------------- Istanbul skyline */
 .istanbul { position: relative; height: 322px; overflow: hidden; background: #13306B; }
 .istanbul svg { display: block; width: 100%; height: 100%; }
