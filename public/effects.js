@@ -397,8 +397,8 @@
     }, 2450);
   }
 
-  // option 9, the chosen intro: the skyline draws itself in gold, then the sky changes. Each visit shows the next
-  // time of day (dawn → morning → sunset → night). Preview one with ?intro=dawn&sky=night (or dawn, morning, sunset).
+  // option 9, the chosen intro: the skyline draws itself in gold, then the sky changes to match the time in Istanbul
+  // (dawn 05–07, morning 07–16, sunset 16–19, night 19–05). Preview one with ?intro=dawn&sky=night (or dawn, morning, sunset).
   var SKY_SCENES = {
     dawn:    { from: ['#040A20', '#14224A'], to: ['#3D4F8C', '#C79BB5', '#F8C99A'], sea: ['#A592B6', '#34406F'], sil: '#2A2F55', far: '#8A7FA6',
                sun: [990, 300, 990, 150], disc: '#FFE9C2', glow: '#FFC98A', title: '#FFFFFF', sub: 'Istanbul, at first light' },
@@ -412,10 +412,8 @@
   function dawnIntro(el, done) {
     var order = ['dawn', 'morning', 'sunset', 'night'], name;
     try { name = new URLSearchParams(location.search).get('sky'); } catch (e) {}
-    if (!SKY_SCENES[name]) {
-      var n = 0;
-      try { n = +(localStorage.getItem('hobb-sky') || 0); localStorage.setItem('hobb-sky', String((n + 1) % order.length)); } catch (e) {}
-      name = order[n % order.length];
+    if (!SKY_SCENES[name]) {                      // follow the real time in Istanbul, matching the footer skyline
+      name = { night: 'night', dusk: 'night', dawn: 'dawn', day: 'morning', golden: 'sunset', sunset: 'sunset' }[skyFor(istanbulTime().h)] || 'dawn';
     }
     var S = SKY_SCENES[name];
     el.classList.add('dawn', 'sky-' + name);
