@@ -161,6 +161,25 @@ legend { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom
 @keyframes calliRise { to { opacity: 1; transform: none; } }
 @keyframes calliShine { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 1; transform: translateX(860px); } }
 
+/* ---------------------------------------------------------------- Intro: tuğra and wax seal */
+#ebru-loader.tugra { background: radial-gradient(ellipse at 50% 45%, #1E428C 0%, #13306B 50%, #0A1A3F 100%); }
+#ebru-loader.tugra canvas, #ebru-loader.tugra > p { display: none; }
+.tugra-wrap { width: min(88vw, 640px); }
+.tugra-svg { width: 100%; height: auto; overflow: visible; }
+.tg { fill: none; stroke: url(#tgGold); stroke-width: 4.2; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(233, 196, 106, .35)); }
+.tgb { fill: url(#tgGold); fill-opacity: 0; stroke: #E9C46A; stroke-width: 1; }
+.tg-star { fill: #E9C46A; opacity: 0; }
+.seal-in { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.seal-half { transform-box: fill-box; transform-origin: center; }
+.seal-ring { font: 600 7.6px var(--sans, Inter, sans-serif); letter-spacing: 1.3px; fill: #F2C7B8; opacity: .8; }
+.seal-bb { font: 700 30px "Playfair Display", Georgia, serif; fill: #6E1014; stroke: #E0575B; stroke-width: .5; }
+.seal-crack { fill: none; stroke: #3A0608; stroke-width: 2.2; stroke-linejoin: round; }
+@keyframes sealStamp { 0% { opacity: 0; transform: translateY(-60px) scale(2.3); } 70% { opacity: 1; transform: translateY(0) scale(.94); } 85% { transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes sealShake { 0% { transform: translate(0, 0); } 25% { transform: translate(-3px, 2px); } 50% { transform: translate(3px, -1px); } 75% { transform: translate(-1px, 1px); } 100% { transform: none; } }
+@keyframes sealL { to { transform: translate(-46px, 26px) rotate(-16deg); opacity: 0; } }
+@keyframes sealR { to { transform: translate(46px, 22px) rotate(14deg); opacity: 0; } }
+@keyframes calliFadeOut { to { opacity: 0; } }
+
 /* ---------------------------------------------------------------- Istanbul skyline */
 .istanbul { position: relative; height: 322px; overflow: hidden; background: #13306B; }
 .istanbul svg { display: block; width: 100%; height: 100%; }
