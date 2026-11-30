@@ -249,6 +249,34 @@ legend { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom
 @keyframes steamUp { 0% { opacity: 0; transform: translateY(10px); } 35% { opacity: .7; } 100% { opacity: 0; transform: translateY(-70px) scaleX(1.3); } }
 @keyframes wordsCondense { 0% { opacity: 0; filter: blur(9px); transform: translate(31.5px, 140px) scale(.56); } 100% { opacity: .96; filter: blur(0); transform: translate(31.5px, 122px) scale(.6); } }
 
+/* ---------------------------------------------------------------- Intro: coffee fortune */
+#ebru-loader.fal { background: radial-gradient(ellipse at 50% 45%, #4A2E1F 0%, #2C1A11 55%, #170D08 100%); transition: opacity .55s ease; }
+#ebru-loader.fal canvas, #ebru-loader.fal > p { display: none; }
+.fal-wrap { text-align: center; }
+.fal-svg { width: min(86vw, 56vh, 440px); height: auto; overflow: visible; }
+.fal-scene, .fal-read, .fal-cup { transform-box: view-box; }
+.fal-scene { transition: opacity .5s ease, transform .6s ease; transform-origin: 200px 250px; }
+.fal-cup { transform-origin: 200px 247px; }
+.fal-steam { opacity: .45; animation: steam 2.4s ease-in-out infinite; }
+.is-flipped .fal-cup { animation: falFlip .8s cubic-bezier(.45, 0, .3, 1) forwards; }
+.is-flipped .fal-steam { opacity: 0; animation: none; transition: opacity .2s; }
+@keyframes falFlip { 0% { transform: none; } 45% { transform: translateY(-80px) rotate(100deg); } 85% { transform: translateY(4px) rotate(180deg); } 100% { transform: rotate(180deg); } }
+.is-reading .fal-cup { animation: falFlip .8s forwards, falWobble .5s ease-in-out .85s; }
+@keyframes falWobble { 25% { transform: rotate(176deg); } 75% { transform: rotate(184deg); } }
+.fal-read { opacity: 0; transform: scale(.4); transform-origin: 200px 200px; transition: opacity .5s ease, transform .7s cubic-bezier(.2, .8, .3, 1); }
+.is-revealed .fal-scene { opacity: 0; transform: scale(.7) translateY(-20px); }
+.is-revealed .fal-read { opacity: 1; transform: none; }
+.fal-grounds circle { transform: translate(var(--gx), var(--gy)); opacity: 0; transition: transform 1.1s cubic-bezier(.25, .7, .3, 1), opacity .5s ease; }
+.is-forming .fal-grounds circle { transform: none; opacity: 1; }
+#ebru-loader .fal-msg { opacity: 1; transform: none; text-shadow: none; font-size: 16px; letter-spacing: 0; position: relative; height: 72px; margin: 10px 0 0; font-family: "Playfair Display", Georgia, serif; color: #F3E3C4; }
+.fal-msg span, .fal-msg small { position: absolute; left: 0; right: 0; opacity: 0; transition: opacity .5s ease, transform .5s ease; transform: translateY(6px); }
+.fal-1, .fal-2 { font-style: italic; font-size: clamp(18px, 2.6vw, 26px); }
+.fal-3 { top: 42px; font: 500 11px var(--sans, Inter, sans-serif); letter-spacing: .3em; text-transform: uppercase; color: #C9A24E; }
+.is-reading .fal-1 { opacity: .85; transform: none; }
+.is-told .fal-1 { opacity: 0; }
+.is-told .fal-2, .is-told .fal-3 { opacity: 1; transform: none; }
+.is-told .fal-3 { transition-delay: .3s; }
+
 /* ---------------------------------------------------------------- Istanbul skyline */
 .istanbul { position: relative; height: 322px; overflow: hidden; background: #13306B; }
 .istanbul svg { display: block; width: 100%; height: 100%; }
