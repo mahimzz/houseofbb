@@ -224,6 +224,14 @@ legend { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom
 .show-plaque .tiles-plaque { opacity: 1; transform: translate(-50%, -50%); }
 .is-parting .tiles-plaque { opacity: 0; transform: translate(-50%, -50%) scale(1.08); transition-delay: .15s; }
 
+/* ---------------------------------------------------------------- Intro: Turkish delight dusting */
+#ebru-loader.sugar { background: radial-gradient(ellipse at 50% 42%, #F6C9D3 0%, #EAA2B6 55%, #D97F99 100%); transition: opacity .5s ease; }
+#ebru-loader.sugar > p:not(.sugar-tag) { display: none; }
+#ebru-loader.sugar::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .18), transparent 40%), radial-gradient(circle at 80% 70%, rgba(255, 255, 255, .12), transparent 45%); }
+#ebru-loader .sugar-tag { position: absolute; left: 0; right: 0; top: calc(46% + min(9vw, 82px)); margin: 0; text-align: center; font: italic 400 clamp(16px, 2.2vw, 22px) "Playfair Display", Georgia, serif; color: #7A2540; text-shadow: none; letter-spacing: .04em; opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s ease; }
+#ebru-loader.show-tag .sugar-tag { opacity: 1; transform: none; }
+#ebru-loader.is-gust .sugar-tag { opacity: 0; transform: translateX(40px); transition-duration: .45s; }
+
 /* ---------------------------------------------------------------- Istanbul skyline */
 .istanbul { position: relative; height: 322px; overflow: hidden; background: #13306B; }
 .istanbul svg { display: block; width: 100%; height: 100%; }
