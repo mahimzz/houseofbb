@@ -289,6 +289,26 @@ legend { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom
 @keyframes nzLook { 0% { transform: none; } 30% { transform: translateX(-26px); } 62% { transform: translateX(24px); } 100% { transform: none; } }
 .is-diving .nz-tag { opacity: 0 !important; transition: opacity .2s; }
 
+/* ---------------------------------------------------------------- Intro: Istanbul at dawn */
+#ebru-loader.dawn { background: #040A20; transition: opacity .7s ease; }
+#ebru-loader.dawn canvas, #ebru-loader.dawn > p { display: none; }
+.dawn-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dw-land * { fill: #2A2F55; fill-opacity: 0; stroke: #E9C46A; stroke-width: 1.1; stroke-linejoin: round; transition: fill-opacity .9s ease, stroke-opacity .9s ease; }
+.dw-land .dw-far { stroke-opacity: .55; }
+.dw-land { filter: drop-shadow(0 0 3px rgba(233, 196, 106, .55)); }
+.dw-night { transition: opacity 1.3s ease; }
+.dw-sun { transform: translateY(150px); transition: transform 1.6s cubic-bezier(.2, .6, .3, 1); }
+.dw-sea { opacity: 0; transition: opacity 1.2s ease; }
+.dw-title { font: 400 44px "Playfair Display", Georgia, serif; fill: #F3D88E; opacity: 0; transition: opacity .8s ease; }
+.dw-sub { font: 500 11px var(--sans, Inter, sans-serif); letter-spacing: 5px; fill: #F3D88E; opacity: 0; transition: opacity .8s ease .25s; }
+.is-dawning .dw-night { opacity: 0; }
+.is-dawning .dw-sun { transform: none; }
+.is-dawning .dw-sea { opacity: 1; }
+.is-titled .dw-title { opacity: 1; } .is-titled .dw-sub { opacity: .9; }
+.is-filled .dw-land * { fill-opacity: 1; stroke-opacity: .25; }
+.is-filled .dw-land .dw-far { fill: #8A7FA6; }
+.is-filled .dw-title { fill: #FFFFFF; } .is-filled .dw-sub { fill: #FFF3DC; }
+
 /* ---------------------------------------------------------------- Istanbul skyline */
 .istanbul { position: relative; height: 322px; overflow: hidden; background: #13306B; }
 .istanbul svg { display: block; width: 100%; height: 100%; }
