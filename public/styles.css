@@ -309,6 +309,40 @@ legend { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom
 .is-filled .dw-land .dw-far { fill: #8A7FA6; }
 .is-filled .dw-title { fill: #FFFFFF; } .is-filled .dw-sub { fill: #FFF3DC; }
 
+/* ---------------------------------------------------------------- Intro: silk curtain */
+#ebru-loader.silk { background: transparent; overflow: hidden; transition: opacity .5s ease; }
+#ebru-loader.silk canvas, #ebru-loader.silk > p { display: none; }
+.silk-c { position: absolute; top: 0; bottom: 0; width: 52%; transition: transform 1.25s cubic-bezier(.55, .05, .25, 1), clip-path 1.25s cubic-bezier(.55, .05, .25, 1), opacity .5s ease;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='120' viewBox='0 0 96 120'%3E%3Cg fill='none' stroke='%23C9A24E' stroke-width='1.3' stroke-linecap='round' opacity='.75'%3E%3Cpath d='M48 50C36 42 34 26 40 14C43 22 48 26 48 26C48 26 53 22 56 14C62 26 60 42 48 50Z'/%3E%3Cpath d='M48 26V18M44 30C46 36 47 42 48 50M52 30C50 36 49 42 48 50'/%3E%3Cpath d='M48 50V80M48 64C40 58 32 58 26 64C34 66 42 66 48 64M48 70C56 64 64 64 70 70C62 72 54 72 48 70'/%3E%3C/g%3E%3Ccircle cx='0' cy='100' r='2' fill='%23C9A24E' opacity='.6'/%3E%3Ccircle cx='96' cy='100' r='2' fill='%23C9A24E' opacity='.6'/%3E%3C/svg%3E") 0 0 / 96px 120px,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .09) 26px, rgba(0, 0, 0, .28) 52px, rgba(255, 255, 255, 0) 78px),
+    linear-gradient(180deg, #1B438F, #0E2350);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, .35); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.silk-c.l { left: 0; transform-origin: 0 50%; }
+.silk-c.r { right: 0; transform-origin: 100% 50%; background-position: 48px 0, 0 0, 0 0; }
+.silk-sheen { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .16) 45%, transparent 60%); background-size: 250% 100%; animation: silkSheen 2.2s ease-in-out infinite; }
+@keyframes silkSheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.silk-fringe { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(#C9A24E, #E2C077) top / 100% 7px no-repeat, repeating-linear-gradient(90deg, #C9A24E 0 2px, transparent 2px 6px) bottom / 100% 23px no-repeat; }
+.silk-valance { position: absolute; left: 0; top: 0; width: 100%; height: 86px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); transition: transform .7s ease-in; }
+.silk-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -46%); text-align: center; white-space: nowrap; opacity: 0; transition: opacity .6s ease, transform .6s ease; }
+.silk-title span { display: block; font: 400 clamp(34px, 6vw, 64px) "Playfair Display", Georgia, serif; color: #F3D88E; text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
+.silk-title small { display: block; margin-top: 6px; font: 500 12px var(--sans, Inter, sans-serif); letter-spacing: .32em; text-transform: uppercase; color: #E2C077; }
+.silk-tie { position: absolute; top: 52%; width: 70px; height: 10px; border-radius: 5px; background: repeating-linear-gradient(45deg, #C9A24E 0 4px, #8C6420 4px 7px); box-shadow: 0 3px 8px rgba(0, 0, 0, .35); opacity: 0; transition: opacity .4s ease; }
+.silk-tie::after { content: ""; position: absolute; top: 8px; width: 14px; height: 34px; background: linear-gradient(#E2C077, #8C6420); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+.silk-tie.l { left: 2%; } .silk-tie.l::after { left: 44px; }
+.silk-tie.r { right: 2%; } .silk-tie.r::after { left: 12px; }
+.is-shown .silk-title { opacity: 1; transform: translate(-50%, -50%); }
+.is-opening .silk-title { opacity: 0; transform: translate(-50%, -54%); transition-duration: .4s; }
+.is-opening .silk-c.l { transform: scaleX(.2); clip-path: polygon(0 0, 100% 0%, 94% 18%, 78% 32%, 58% 42%, 44% 49%, 40% 52%, 46% 56%, 60% 64%, 82% 76%, 96% 88%, 100% 100%, 0 100%); }
+.is-opening .silk-c.r { transform: scaleX(.2); clip-path: polygon(100% 0, 0% 0%, 6% 18%, 22% 32%, 42% 42%, 56% 49%, 60% 52%, 54% 56%, 40% 64%, 18% 76%, 4% 88%, 0% 100%, 100% 100%); }
+.silk-c.l { clip-path: polygon(0 0, 100% 0%, 100% 18%, 100% 32%, 100% 42%, 100% 49%, 100% 52%, 100% 56%, 100% 64%, 100% 76%, 100% 88%, 100% 100%, 0 100%); }
+.silk-c.r { clip-path: polygon(100% 0, 0% 0%, 0% 18%, 0% 32%, 0% 42%, 0% 49%, 0% 52%, 0% 56%, 0% 64%, 0% 76%, 0% 88%, 0% 100%, 100% 100%); }
+.is-tied .silk-tie { opacity: 1; }
+.is-gone .silk-valance { transform: translateY(-110%); }
+.is-gone .silk-c.l { transform: translateX(-100%) scaleX(.2); }
+.is-gone .silk-c.r { transform: translateX(100%) scaleX(.2); }
+.is-gone .silk-tie { opacity: 0; }
+
 /* ---------------------------------------------------------------- Istanbul skyline */
 .istanbul { position: relative; height: 322px; overflow: hidden; background: #13306B; }
 .istanbul svg { display: block; width: 100%; height: 100%; }
