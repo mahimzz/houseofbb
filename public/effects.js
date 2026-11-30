@@ -123,7 +123,7 @@
     return 'dusk';
   }
 
-  // ---- drawing helpers (all coordinates in a 1600 x 300 scene, shoreline at y = B)
+  // ---- drawing helpers (all coordinates in a 1600 x 334 scene; y 300-334 is a ship-free strip of water for the time line, shoreline at y = B)
   var B = 232;
   function f(n) { return Math.round(n * 10) / 10; }
   function P(d, cls) { return '<path' + (cls ? ' class="' + cls + '"' : '') + ' d="' + d + '"/>'; }
@@ -339,7 +339,7 @@
     bridgeLights += '<circle class="beacon" cx="1483" cy="' + (B - 114) + '" r="2.2"/>';
     var plane = '<g class="plane"><circle r="1.3" fill="#FFFFFF"/><circle class="blink" cx="-5" r="1.3" fill="#FF4A3D"/></g>';
 
-    return '<svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The Istanbul skyline: Galata Tower, the Blue Mosque, Hagia Sophia and Maiden’s Tower">' +
+    return '<svg viewBox="0 0 1600 334" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The Istanbul skyline: Galata Tower, the Blue Mosque, Hagia Sophia and Maiden’s Tower">' +
       '<defs>' +
         '<linearGradient id="hobbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="0.62"/><stop offset="1"/></linearGradient>' +
         '<linearGradient id="hobbWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient>' +
@@ -348,12 +348,13 @@
         '<radialGradient id="hobbGlow"><stop offset="0" stop-opacity="0.75"/><stop offset="0.35" stop-opacity="0.22"/><stop offset="1" stop-opacity="0"/></radialGradient>' +
         '<radialGradient id="hobbLamp"><stop offset="0" stop-color="#FFE2A0" stop-opacity="0.95"/><stop offset="1" stop-color="#FFB85C" stop-opacity="0"/></radialGradient>' +
         '<filter id="hobbBlur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>' +
-        '<filter id="hobbRipple" filterUnits="userSpaceOnUse" x="0" y="' + B + '" width="1600" height="' + (300 - B) + '"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+        '<filter id="hobbRipple" filterUnits="userSpaceOnUse" x="0" y="' + B + '" width="1600" height="' + (334 - B) + '"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>' +
         '<mask id="hobbMoon"><circle r="15" fill="#fff"/><circle cx="7" cy="-5" r="13" fill="#000"/></mask>' +
         ferryDef + cargoDef + taxiDef + boatDef +
-        '<clipPath id="hobbSea"><rect y="' + B + '" width="1600" height="' + (300 - B) + '"/></clipPath>' +
+        '<clipPath id="hobbShips"><rect width="1600" height="298"/></clipPath>' +
+        '<clipPath id="hobbSea"><rect y="' + B + '" width="1600" height="' + (334 - B) + '"/></clipPath>' +
       '</defs>' +
-      '<rect width="1600" height="300" fill="url(#hobbSky)"/>' +
+      '<rect width="1600" height="334" fill="url(#hobbSky)"/>' +
       '<g class="sky-stars" fill="#FFF6DA">' + stars + '</g>' +
       '<g class="sky-sun"><circle class="sun-glow" r="130" fill="url(#hobbGlow)"/><circle class="sun-disc" r="17"/><circle class="moon" r="15" mask="url(#hobbMoon)"/></g>' +
       '<g class="sky-clouds" filter="url(#hobbBlur)">' + clouds + '</g>' +
@@ -363,14 +364,14 @@
         '<g class="l-mid">' + mid + '</g><g class="l-near">' + near + '</g><g class="l-lm">' + lm + '</g></g>' +
       '<g class="lights" fill="#FFD58A">' + wins + '</g>' + '<g class="bridge-lights">' + bridgeLights + '</g>' +
       '<g class="lamps" fill="url(#hobbLamp)">' + lamps + '</g>' +
-      '<rect class="sea" y="' + B + '" width="1600" height="' + (300 - B) + '" fill="url(#hobbWater)"/>' +
+      '<rect class="sea" y="' + B + '" width="1600" height="' + (334 - B) + '" fill="url(#hobbWater)"/>' +
       '<g clip-path="url(#hobbSea)"><g class="reflection" filter="url(#hobbRipple)"><g transform="matrix(1 0 0 -1 0 ' + (2 * B) + ')"><use href="#hobb-land"/><g class="l-lm">' + mt + '</g></g></g></g>' +
       '<rect class="shoreline" y="' + (B - 1) + '" width="1600" height="1.5"/>' +
       '<g class="sky-glints">' + glints + '</g>' +
       '<g class="ripples">' + ripples + '</g>' +
-      '<g class="vessels">' + shipsFar + '</g>' +
+      '<g class="vessels" clip-path="url(#hobbShips)">' + shipsFar + '</g>' +
       '<g class="island"><g class="l-lm">' + mt + '</g><g class="lights" fill="#FFD58A">' + mtWin + '</g></g>' +
-      '<g class="vessels">' + shipsNear + '</g>' +
+      '<g class="vessels" clip-path="url(#hobbShips)">' + shipsNear + '</g>' +
       '</svg>';
   }
   function skyline() {
