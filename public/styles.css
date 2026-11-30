@@ -289,25 +289,32 @@ legend { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom
 @keyframes nzLook { 0% { transform: none; } 30% { transform: translateX(-26px); } 62% { transform: translateX(24px); } 100% { transform: none; } }
 .is-diving .nz-tag { opacity: 0 !important; transition: opacity .2s; }
 
-/* ---------------------------------------------------------------- Intro: Istanbul at dawn */
-#ebru-loader.dawn { background: #040A20; transition: opacity .7s ease; }
+/* ---------------------------------------------------------------- Intro: Istanbul skyline (dawn / morning / sunset / night) */
+#ebru-loader.dawn { background: #040A20; transition: opacity .9s ease; }
 #ebru-loader.dawn canvas, #ebru-loader.dawn > p { display: none; }
 .dawn-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.dw-land * { fill: #2A2F55; fill-opacity: 0; stroke: #E9C46A; stroke-width: 1.1; stroke-linejoin: round; transition: fill-opacity .9s ease, stroke-opacity .9s ease; }
+.dw-land * { fill: var(--dw-sil); fill-opacity: 0; stroke: #E9C46A; stroke-width: 1.1; stroke-linejoin: round; transition: fill-opacity 1.3s ease, stroke-opacity 1.3s ease; }
 .dw-land .dw-far { stroke-opacity: .55; }
 .dw-land { filter: drop-shadow(0 0 3px rgba(233, 196, 106, .55)); }
-.dw-night { transition: opacity 1.3s ease; }
-.dw-sun { transform: translateY(150px); transition: transform 1.6s cubic-bezier(.2, .6, .3, 1); }
-.dw-sea { opacity: 0; transition: opacity 1.2s ease; }
-.dw-title { font: 400 44px "Playfair Display", Georgia, serif; fill: #F3D88E; opacity: 0; transition: opacity .8s ease; }
-.dw-sub { font: 500 11px var(--sans, Inter, sans-serif); letter-spacing: 5px; fill: #F3D88E; opacity: 0; transition: opacity .8s ease .25s; }
+.dw-land .dw-lights, .dw-land .dw-lights * { stroke: none; fill: #FFD58A; fill-opacity: 1; }
+.dw-lights { opacity: 0; transition: opacity 1.4s ease .4s; }
+.dw-night { transition: opacity 1.9s ease; }
+.dw-sun { transition: transform 2.6s cubic-bezier(.25, .5, .3, 1); }
+.dw-sea { opacity: 0; transition: opacity 1.7s ease; }
+.dw-stars { opacity: 0; transition: opacity 1.6s ease .3s; }
+.dw-title { font: 400 44px "Playfair Display", Georgia, serif; fill: #F3D88E; opacity: 0; transition: opacity 1s ease, fill 1.2s ease; }
+.dw-sub { font: 500 11px var(--sans, Inter, sans-serif); letter-spacing: 5px; fill: #F3D88E; opacity: 0; transition: opacity 1s ease .3s, fill 1.2s ease; }
 .is-dawning .dw-night { opacity: 0; }
-.is-dawning .dw-sun { transform: none; }
 .is-dawning .dw-sea { opacity: 1; }
+.is-dawning .dw-stars { opacity: 1; }
 .is-titled .dw-title { opacity: 1; } .is-titled .dw-sub { opacity: .9; }
 .is-filled .dw-land * { fill-opacity: 1; stroke-opacity: .25; }
-.is-filled .dw-land .dw-far { fill: #8A7FA6; }
-.is-filled .dw-title { fill: #FFFFFF; } .is-filled .dw-sub { fill: #FFF3DC; }
+.is-filled .dw-land .dw-far { fill: var(--dw-far); }
+.is-filled .dw-title, .is-filled .dw-sub { fill: var(--dw-title); }
+.is-filled .dw-lights { opacity: 1; }
+#ebru-loader.sky-night.is-filled .dw-land .l-lm, #ebru-loader.sky-night.is-filled .dw-land .l-lm * { fill: url(#dwFlood); }
+#ebru-loader.sky-night .dw-land .dw-lights rect { animation: flicker 6s steps(2) infinite; }
+#ebru-loader.sky-morning.is-filled .dw-title { text-shadow: 0 2px 10px rgba(10, 30, 70, .3); }
 
 /* ---------------------------------------------------------------- Intro: silk curtain */
 #ebru-loader.silk { background: transparent; overflow: hidden; transition: opacity .5s ease; }

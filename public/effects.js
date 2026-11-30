@@ -397,44 +397,78 @@
     }, 2450);
   }
 
-  function dawnIntro(el, done) {          // option 9: the skyline draws itself in gold before sunrise, then dawn breaks
-    el.classList.add('dawn');
+  // option 9, the chosen intro: the skyline draws itself in gold, then the sky changes. Each visit shows the next
+  // time of day (dawn → morning → sunset → night). Preview one with ?intro=dawn&sky=night (or dawn, morning, sunset).
+  var SKY_SCENES = {
+    dawn:    { from: ['#040A20', '#14224A'], to: ['#3D4F8C', '#C79BB5', '#F8C99A'], sea: ['#A592B6', '#34406F'], sil: '#2A2F55', far: '#8A7FA6',
+               sun: [990, 300, 990, 150], disc: '#FFE9C2', glow: '#FFC98A', title: '#FFFFFF', sub: 'Istanbul, at first light' },
+    morning: { from: ['#5E78A8', '#F4C9A0'], to: ['#3F86CC', '#8FC0E8', '#E2F1F9'], sea: ['#7FB2D8', '#2C5F92'], sil: '#1F3966', far: '#8DAACB',
+               sun: [520, 260, 470, 26], disc: '#FFFBEA', glow: '#FFF4CC', title: '#FFFFFF', sub: 'Istanbul, good morning' },
+    sunset:  { from: ['#5D7CB5', '#FCE2AE'], to: ['#2A2860', '#B0567A', '#F7A062'], sea: ['#A8607A', '#271F45'], sil: '#1C1531', far: '#7A4E78',
+               sun: [700, 110, 640, 262], disc: '#FFC07A', glow: '#FF9A5C', title: '#FFF3DC', sub: 'Istanbul, at sunset' },
+    night:   { from: ['#33386E', '#9E6888'], to: ['#030817', '#0D1A3E', '#24345E'], sea: ['#1A2A55', '#040A1C'], sil: '#070C1F', far: '#2E3B66',
+               sun: [1250, 230, 1180, 40], disc: '#F4ECD2', glow: '#C8D4FF', title: '#F3D88E', sub: 'Istanbul, by night', night: true }
+  };
+  function dawnIntro(el, done) {
+    var order = ['dawn', 'morning', 'sunset', 'night'], name;
+    try { name = new URLSearchParams(location.search).get('sky'); } catch (e) {}
+    if (!SKY_SCENES[name]) {
+      var n = 0;
+      try { n = +(localStorage.getItem('hobb-sky') || 0); localStorage.setItem('hobb-sky', String((n + 1) % order.length)); } catch (e) {}
+      name = order[n % order.length];
+    }
+    var S = SKY_SCENES[name];
+    el.classList.add('dawn', 'sky-' + name);
     var tmp = document.createElement('div'); tmp.innerHTML = skylineSVG();
-    var land = tmp.querySelector('#hobb-land'), isle = tmp.querySelector('.island .l-lm');
-    land.removeAttribute('id'); land.querySelectorAll('.haze, .lights').forEach(function (n) { n.remove(); });
+    var land = tmp.querySelector('#hobb-land'), isle = tmp.querySelector('.island .l-lm'), wins = tmp.querySelector('#hobb-land ~ .lights');
+    land.removeAttribute('id'); land.querySelectorAll('.haze' + (S.night ? '' : ', .lights')).forEach(function (n) { n.remove(); });
+    var lit = land.querySelector('.lights'); if (lit) { lit.classList.add('dw-lights'); lit.remove(); }
     var portrait = innerWidth / innerHeight < 1;
+    var stops = function (c) { return c.map(function (col, i) { return '<stop offset="' + (i / (c.length - 1)) + '" stop-color="' + col + '"/>'; }).join(''); };
+    var stars = '';
+    if (S.night) for (var i = 0; i < 120; i++) stars += '<circle class="sky-star" style="animation-delay:' + (Math.random() * 4).toFixed(1) + 's" cx="' + (Math.random() * 1600).toFixed(0) + '" cy="' + (-110 + Math.random() * 260).toFixed(0) + '" r="' + (Math.random() > 0.85 ? 1.6 : 0.9) + '"/>';
     el.insertAdjacentHTML('beforeend',
       '<svg class="dawn-svg" viewBox="' + (portrait ? '420 -70 780 404' : '260 -110 1080 444') + '" preserveAspectRatio="' + (portrait ? 'xMidYMid meet' : 'xMidYMax slice') + '" aria-hidden="true"><defs>' +
-        '<linearGradient id="dwDawn" gradientUnits="userSpaceOnUse" x1="0" y1="-110" x2="0" y2="232"><stop offset="0" stop-color="#3D4F8C"/><stop offset=".6" stop-color="#C79BB5"/><stop offset="1" stop-color="#F8C99A"/></linearGradient>' +
-        '<linearGradient id="dwNight" gradientUnits="userSpaceOnUse" x1="0" y1="-110" x2="0" y2="232"><stop offset="0" stop-color="#040A20"/><stop offset="1" stop-color="#14224A"/></linearGradient>' +
-        '<linearGradient id="dwSea" gradientUnits="userSpaceOnUse" x1="0" y1="232" x2="0" y2="334"><stop offset="0" stop-color="#A592B6"/><stop offset="1" stop-color="#34406F"/></linearGradient>' +
-        '<radialGradient id="dwGlow"><stop offset="0" stop-color="#FFE3B5" stop-opacity=".9"/><stop offset=".3" stop-color="#FFC98A" stop-opacity=".35"/><stop offset="1" stop-color="#FFC98A" stop-opacity="0"/></radialGradient>' +
-      '<clipPath id="dwAbove"><rect x="-3000" y="-5000" width="7600" height="5232"/></clipPath></defs>' +
-      '<rect x="-3000" y="-5000" width="7600" height="5240" fill="url(#dwDawn)"/>' +
-      '<rect class="dw-night" x="-3000" y="-5000" width="7600" height="5240" fill="url(#dwNight)"/>' +
-      '<g clip-path="url(#dwAbove)"><g class="dw-sun"><circle cx="990" cy="150" r="240" fill="url(#dwGlow)"/><circle cx="990" cy="150" r="30" fill="#FFE9C2"/></g></g>' +
-      '<rect x="-3000" y="232" width="7600" height="5000" fill="#0A1530"/><rect class="dw-sea" x="-3000" y="232" width="7600" height="5000" fill="url(#dwSea)"/>' +
+        '<linearGradient id="dwTo" gradientUnits="userSpaceOnUse" x1="0" y1="-110" x2="0" y2="232">' + stops(S.to) + '</linearGradient>' +
+        '<linearGradient id="dwFrom" gradientUnits="userSpaceOnUse" x1="0" y1="-110" x2="0" y2="232">' + stops(S.from) + '</linearGradient>' +
+        '<linearGradient id="dwSea" gradientUnits="userSpaceOnUse" x1="0" y1="232" x2="0" y2="334">' + stops(S.sea) + '</linearGradient>' +
+        '<linearGradient id="dwFlood" gradientUnits="userSpaceOnUse" x1="0" y1="232" x2="0" y2="32"><stop offset="0" stop-color="#E7AE62"/><stop offset=".4" stop-color="#9A6A45"/><stop offset="1" stop-color="#3B2A33"/></linearGradient>' +
+        '<radialGradient id="dwGlow"><stop offset="0" stop-color="' + S.glow + '" stop-opacity=".9"/><stop offset=".3" stop-color="' + S.glow + '" stop-opacity=".35"/><stop offset="1" stop-color="' + S.glow + '" stop-opacity="0"/></radialGradient>' +
+        '<mask id="dwMoon"><circle r="26" fill="#fff"/><circle cx="12" cy="-8" r="22" fill="#000"/></mask>' +
+        '<clipPath id="dwAbove"><rect x="-3000" y="-5000" width="7600" height="5232"/></clipPath></defs>' +
+      '<rect x="-3000" y="-5000" width="7600" height="5240" fill="url(#dwTo)"/>' +
+      '<rect class="dw-night" x="-3000" y="-5000" width="7600" height="5240" fill="url(#dwFrom)"/>' +
+      '<g class="dw-stars" fill="#FFF6DA">' + stars + '</g>' +
+      '<g clip-path="url(#dwAbove)"><g class="dw-sun" style="transform:translate(' + S.sun[0] + 'px,' + S.sun[1] + 'px)"><circle r="240" fill="url(#dwGlow)"/>' +
+        (S.night ? '<circle r="26" fill="' + S.disc + '" mask="url(#dwMoon)"/>' : '<circle r="30" fill="' + S.disc + '"/>') + '</g></g>' +
+      '<rect x="-3000" y="232" width="7600" height="5000" fill="' + S.from[1] + '"/><rect class="dw-sea" x="-3000" y="232" width="7600" height="5000" fill="url(#dwSea)"/>' +
       '<g class="dw-land"></g>' +
       '<text class="dw-title" x="800" y="' + (portrait ? -36 : -30) + '" text-anchor="middle">House of BB</text>' +
-      '<text class="dw-sub" x="800" y="' + (portrait ? -12 : -2) + '" text-anchor="middle">ISTANBUL, AT FIRST LIGHT</text>' +
+      '<text class="dw-sub" x="800" y="' + (portrait ? -12 : -2) + '" text-anchor="middle">' + S.sub.toUpperCase() + '</text>' +
       '</svg>');
+    var svg = el.querySelector('.dawn-svg');
+    svg.style.setProperty('--dw-sil', S.sil); svg.style.setProperty('--dw-far', S.far); svg.style.setProperty('--dw-title', S.title);
     var g = el.querySelector('.dw-land');
     g.appendChild(land); if (isle) g.appendChild(isle);
-    g.querySelectorAll('[fill]').forEach(function (n) { n.removeAttribute('fill'); });
+    if (S.night) { if (lit) g.appendChild(lit); if (wins) { wins.classList.add('dw-lights'); g.appendChild(wins); } }
+    g.querySelectorAll('[fill]').forEach(function (n) { if (!n.closest('.dw-lights')) n.removeAttribute('fill'); });
     var shapes = g.querySelectorAll('path, rect, circle'), minX = portrait ? 420 : 260, span = portrait ? 780 : 1080;
     shapes.forEach(function (n) {
+      if (n.closest('.dw-lights')) return;
       if (n.classList.contains('bridge')) n.style.fill = 'none';
       var len = 0, x = 800;
       try { len = Math.ceil(n.getTotalLength()); var bb = n.getBBox(); x = bb.x; } catch (e) {}
       if (!len) return;
-      var far = !!n.closest('.l-far'), delay = Math.max(0, (x - minX) / span) * 1150 + (far ? 250 : 0);
+      var far = !!n.closest('.l-far'), delay = Math.max(0, (x - minX) / span) * 1650 + (far ? 350 : 0);
       n.style.strokeDasharray = len; n.style.strokeDashoffset = len;
-      n.style.animation = 'calliDraw ' + (far ? 700 : 520) + 'ms ease-out ' + delay.toFixed(0) + 'ms forwards';
+      n.style.animation = 'calliDraw ' + (far ? 950 : 750) + 'ms ease-out ' + delay.toFixed(0) + 'ms forwards';
       if (far) n.classList.add('dw-far');
     });
+    var sunEl = el.querySelector('.dw-sun');
     var s = function (cls, ms) { setTimeout(function () { el.classList.add(cls); }, ms); };
-    s('is-dawning', 1150); s('is-filled', 1900); s('is-titled', 1300);
-    setTimeout(done, 3400);
+    setTimeout(function () { el.classList.add('is-dawning'); sunEl.style.transform = 'translate(' + S.sun[2] + 'px,' + S.sun[3] + 'px)'; }, 1600);
+    s('is-titled', 1900); s('is-filled', 2700);
+    setTimeout(done, 5000);
   }
 
   function silkIntro(el, done) {          // option 10: an embroidered navy silk curtain is drawn back to reveal the drop
