@@ -103,3 +103,15 @@ if (form) {
     button.textContent = 'Buy now';
   });
 }
+
+// Mobile menu drawer.
+const menuBtn = document.querySelector('.hb-menu-btn');
+const drawer = document.getElementById('hb-drawer');
+if (menuBtn && drawer) {
+  menuBtn.addEventListener('click', () => {
+    const open = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!open));
+    menuBtn.textContent = open ? 'Menu' : 'Close';
+    drawer.hidden = open;
+  });
+}

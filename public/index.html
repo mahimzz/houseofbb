@@ -3,142 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>À la Turca Tee — House of BB</title>
-<meta name="description" content="À la Turca: a premium white tee with cobalt and turquoise tilework inspired by the Iznik ceramics of Istanbul. By House of BB.">
-<meta property="og:title" content="À la Turca Tee — House of BB">
-<meta property="og:image" content="/images/a-la-turca.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/v2.css">
 <script>try{if((sessionStorage.getItem("hobb-ebru")&&!/[?&]intro=/.test(location.search))||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ebru-seen")}catch(e){}</script>
+<title>House of BB · Turkish history, with a modern touch</title>
+<meta name="description" content="House of BB: limited-run tees inspired by the Ottomans, Constantinople and Topkapı Palace. Drop 01, À la Turca, limited to 100 pieces.">
+<meta property="og:title" content="House of BB · Turkish history, with a modern touch">
+<meta property="og:image" content="/images/a-la-turca.jpg">
 </head>
-<body>
+<body class="v2">
 <div id="ebru-loader" aria-hidden="true"><canvas></canvas><p>House of BB</p></div>
 
-<div class="announce">DROP 01 · LIMITED TO 100 PIECES · FREE UK DELIVERY</div>
+<div class="hb-announce" aria-label="Announcements"><div class="hb-marquee"><span>Free UK delivery</span><span>Drop 01: À la Turca</span><span>Limited to 100 pieces, never made again</span><span>Free UK delivery</span><span>Drop 01: À la Turca</span><span>Limited to 100 pieces, never made again</span></div></div>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="/">House of BB</a>
-    <nav class="nav" aria-label="Main">
-      <a href="/" aria-current="page">Shop</a>
-      <a href="/about">About us</a>
-    </nav>
+<header class="hb-header">
+  <button class="hb-menu-btn" type="button" aria-expanded="false" aria-controls="hb-drawer">Menu</button>
+  <nav class="hb-nav" aria-label="Main">
+    <a href="/a-la-turca" data-nav="shop">Shop</a>
+    <a href="/#collections" data-nav="collections">Collections</a>
+    <a href="/about" data-nav="brand">Brand</a>
+  </nav>
+  <a class="hb-logo" href="/">House of BB</a>
+  <div class="hb-nav hb-nav-right">
+    <a href="/shipping" data-nav="help" class="hb-hide-sm">Help</a>
+    <a href="/a-la-turca" class="hb-bag">Bag (0)</a>
   </div>
 </header>
+<nav id="hb-drawer" class="hb-drawer" aria-label="Menu" hidden>
+  <a href="/a-la-turca">Shop</a>
+  <a href="/#collections">Collections</a>
+  <a href="/about">Brand</a>
+  <a href="/shipping">Help</a>
+</nav>
 
-<main class="wrap">
-  <section class="product">
-    <div class="gallery">
-      <div class="product-image">
-        <img id="main-image" src="/images/a-la-turca.jpg" width="1600" height="1713" alt="White tee printed with 'À la Turca, avec allure' above a blue Iznik tile panel">
-      </div>
-      <div class="thumbs" role="group" aria-label="Product photos">
-        <button type="button" class="thumb" aria-pressed="true" data-src="/images/a-la-turca.jpg" data-w="1600" data-h="1713" data-alt="White tee printed with 'À la Turca, avec allure' above a blue Iznik tile panel">
-          <img src="/images/a-la-turca.jpg" alt="" width="1600" height="1713"><span>The tee</span>
-        </button>
-        <button type="button" class="thumb" aria-pressed="false" data-src="/images/a-la-turca-detail.jpg" data-w="1400" data-h="1553" data-alt="Close-up of the print: cobalt and turquoise Iznik tilework from Topkapı Palace">
-          <img src="/images/a-la-turca-detail.jpg" alt="" width="1400" height="1553"><span>Close-up</span>
-        </button>
-      </div>
-      <p class="caption">The print: Iznik tilework from Topkapı Palace, Istanbul</p>
+<main>
+  <section class="hb-hero">
+    <div class="hb-hero-media"><img src="/images/intro-tiles.jpg" alt="" width="1400" height="1380"></div>
+    <div class="hb-hero-shade"></div>
+    <div class="hb-hero-text">
+      <p class="hb-kicker">Drop 01 · The Istanbul Collection</p>
+      <h1>À la Turca</h1>
+      <p class="hb-hero-sub">Topkapı Palace tilework on a premium oversized tee. 100 pieces, never made again.</p>
+      <a class="hb-btn hb-btn-light" href="/a-la-turca">Shop now</a>
     </div>
+  </section>
 
-    <div class="product-info">
-      <div class="drop-row">
-        <p class="eyebrow">Drop 01 · The Istanbul Collection</p>
-        <span id="drop-badge" class="drop-badge">Limited to 100 pieces</span>
-      </div>
-      <div>
-        <h1 class="product-title">À la Turca</h1>
-        <p class="product-sub">avec allure</p>
-      </div>
-      <!-- Keep this in step with PRICE_PENCE in your environment settings -->
-      <p class="price">£20</p>
-      <p class="lede">Cobalt and turquoise Iznik tilework from Topkapı Palace in Istanbul, home of the Ottoman sultans, set beneath a navy serif title on a premium white tee.</p>
-
-      <form id="buy-form" class="buy-form" novalidate>
-        <fieldset>
-          <legend>SIZE</legend>
-          <div class="sizes">
-            <label class="size-option"><input type="radio" name="size" value="S"><span>S</span></label>
-            <label class="size-option"><input type="radio" name="size" value="M" checked><span>M</span></label>
-            <label class="size-option"><input type="radio" name="size" value="L"><span>L</span></label>
-            <label class="size-option"><input type="radio" name="size" value="XL"><span>XL</span></label>
-            <label class="size-option"><input type="radio" name="size" value="2XL"><span>2XL</span></label>
-          </div>
-          <p style="margin:12px 0 0;font-size:14px"><a href="/shipping#size-guide" style="text-decoration:underline">Size guide</a></p>
-        </fieldset>
-
-        <div class="buy" style="margin-top:28px">
-          <p id="stock-line" class="stock-line" hidden></p>
-          <p id="drop-ends" class="drop-ends" hidden></p>
-          <button id="buy-button" class="btn" type="submit">Buy now</button>
-          <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
+  <section class="hb-section" id="drop">
+    <div class="hb-section-head"><h2>Drop 01</h2><a href="/a-la-turca">Shop all</a></div>
+    <div class="hb-grid">
+      <a class="hb-card" href="/a-la-turca">
+        <div class="hb-card-media">
+          <img src="/images/a-la-turca.jpg" alt="À la Turca tee, front" width="1600" height="1713" loading="lazy">
+          <img class="hb-card-alt" src="/images/a-la-turca-detail.jpg" alt="" width="1400" height="1553" loading="lazy">
+          <span class="hb-tag">Limited · 100</span>
         </div>
-      </form>
-
-      <div class="specs">
-        <div><p class="label">Fabric</p><p class="muted">Premium cotton</p></div>
-        <div><p class="label">Fit</p><p class="muted">Oversized</p></div>
-        <div><p class="label">Delivery</p><p class="muted">Free UK delivery, 3–7 working days</p></div>
-      </div>
+        <div class="hb-card-info"><p class="hb-card-name">À la Turca Tee</p><p class="hb-card-price">£20</p></div>
+        <div class="hb-card-meta"><span class="hb-swatch" style="background:#fff" title="White"></span><span class="hb-sizes">S M L XL 2XL</span></div>
+      </a>
+      <a class="hb-card" href="/#newsletter" id="next-drop">
+        <div class="hb-card-media">
+          <img src="/images/drop02-turkish-delight.jpg" alt="Drop 02 preview: Turkish Delight, A Sweet Indulgence" width="1200" height="1500" loading="lazy">
+          <span class="hb-tag hb-tag-dark">Coming soon</span>
+        </div>
+        <div class="hb-card-info"><p class="hb-card-name">Turkish Delight Tee</p><p class="hb-card-price">Drop 02</p></div>
+        <div class="hb-card-meta"><span class="hb-notify">Notify me →</span></div>
+      </a>
+      <a class="hb-card hb-card-locked" href="/#newsletter">
+        <div class="hb-card-media"><div class="hb-locked"><span>Drop 03</span><small>Revealed to members first</small></div></div>
+        <div class="hb-card-info"><p class="hb-card-name">Under wraps</p><p class="hb-card-price">Drop 03</p></div>
+        <div class="hb-card-meta"><span class="hb-notify">Join the house →</span></div>
+      </a>
     </div>
+  </section>
+
+  <section class="hb-story">
+    <div class="hb-story-media"><img src="/images/prints-tile.jpg" alt="Close-up of the À la Turca print: Iznik tilework from Topkapı Palace" width="1200" height="1500" loading="lazy"></div>
+    <div class="hb-story-text">
+      <p class="hb-kicker">The story behind the print</p>
+      <h2>Turkish history, with a modern touch.</h2>
+      <p>For almost four hundred years, Topkapı Palace was home to the Ottoman sultans. Its rooms were dressed in Iznik tiles: cobalt and turquoise tulips, carnations and saz leaves, painted by the finest craftsmen of the age.</p>
+      <p>We take that heritage and give it a modern home, one limited drop at a time.</p>
+      <a class="hb-btn hb-btn-light" href="/about">Our story</a>
+    </div>
+  </section>
+
+  <section class="hb-section" id="collections">
+    <div class="hb-section-head"><h2>Collections</h2></div>
+    <div class="hb-tiles">
+      <a class="hb-tile" href="/a-la-turca"><img src="/images/a-la-turca.jpg" alt="" width="1600" height="1713" loading="lazy"><span class="hb-tile-label">Tees<small>See more</small></span></a>
+      <a class="hb-tile" href="/a-la-turca#the-print"><img src="/images/prints-tile.jpg" alt="" width="1200" height="1500" loading="lazy"><span class="hb-tile-label">The prints<small>See more</small></span></a>
+      <a class="hb-tile" href="/#next-drop"><img src="/images/drop02-turkish-delight.jpg" alt="" width="1200" height="1500" loading="lazy"><span class="hb-tile-label">Next drop<small>See more</small></span></a>
+    </div>
+  </section>
+
+  <section class="hb-values">
+    <div><p class="hb-num">01</p><h3>Premium cotton</h3><p>A soft, substantial oversized tee that holds its shape, wash after wash.</p></div>
+    <div><p class="hb-num">02</p><h3>Limited by design</h3><p>Every design is released once, in a run of 100, and never made again.</p></div>
+    <div><p class="hb-num">03</p><h3>Free UK delivery</h3><p>Delivered in 3–7 working days, with easy returns.</p></div>
   </section>
 </main>
 
-<div class="tile-band" aria-hidden="true"></div>
-
-<section class="wrap section history" aria-labelledby="history-title">
-  <div class="history-image">
-    <img src="/images/a-la-turca-detail.jpg" width="1400" height="1553" loading="lazy" alt="Close-up of the À la Turca print: cobalt and turquoise Iznik tilework">
+<section class="hb-club" id="newsletter">
+  <div class="hb-club-text">
+    <p class="hb-kicker">Join the house</p>
+    <h2>First to every drop.</h2>
+    <p>Each design is made once, in a run of 100. Members hear about the next drop before anyone else.</p>
   </div>
-  <div class="history-text">
-    <p class="eyebrow">The story behind the print</p>
-    <h2 id="history-title" class="h2">Turkish history, with a modern touch.</h2>
-    <p>For more than a thousand years, Constantinople stood where Europe meets Asia. It was the capital of the Byzantine Empire and, from 1453, of the Ottomans, who made the city the heart of an empire reaching across three continents.</p>
-    <p>At its centre stood Topkapı Palace, home of the Ottoman sultans for almost four hundred years. Its rooms were dressed in Iznik tiles: cobalt and turquoise tulips, carnations and saz leaves, painted by the finest craftsmen of the age.</p>
-    <p><em>À la Turca</em> takes that rich history and gives it a modern home, on a premium oversized tee made in a limited run of 100.</p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap section">
-    <div class="section-head">
-      <h2>Inspired by Türkiye. Made to last.</h2>
-      <p>Every House of BB design begins with the patterns, colours and craft of Turkey. Each one is released once, in a limited run of 100, and never made again.</p>
-    </div>
-    <div class="pillars">
-      <div class="pillar"><p class="num">I</p><h3>Premium cotton</h3><p>A soft, substantial tee that holds its shape, wash after wash.</p></div>
-      <div class="pillar"><p class="num">II</p><h3>Rich, true colour</h3><p>Deep cobalts and bright turquoise, printed in fine detail.</p></div>
-      <div class="pillar"><p class="num">III</p><h3>Rooted in heritage</h3><p>Each design draws on centuries of Turkish tile and textile art.</p></div>
-    </div>
-    <p class="center" style="margin-top:48px"><a href="/about" style="text-decoration:underline">Read our story</a></p>
-  </div>
-</section>
-
-<section class="newsletter" id="newsletter">
-  <h2>Be first to the next drop</h2>
-  <p class="muted" style="margin:0">Each design is limited to 100 pieces. Sign up to hear about Drop 02 before anyone else.</p>
   <!-- Replace action with your email provider's form URL (e.g. Mailchimp, Kit, Klaviyo) -->
-  <form action="[NEWSLETTER_FORM_URL]" method="post">
+  <form class="hb-club-form" action="[NEWSLETTER_FORM_URL]" method="post">
     <label for="email" class="sr-only">Email address</label>
-    <input id="email" name="email" type="email" placeholder="you@example.com" required>
-    <button class="btn" type="submit">Sign up</button>
+    <input id="email" name="email" type="email" placeholder="Email address" required>
+    <button type="submit">Subscribe</button>
   </form>
 </section>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> House of BB</span>
-    <nav aria-label="Footer">
-      <a href="/about">About us</a>
-      <a href="/shipping">Shipping &amp; returns</a>
-      <a href="/shipping#size-guide">Size guide</a>
-      <a href="mailto:[YOUR EMAIL]">Contact</a>
-    </nav>
+<footer class="site-footer hb-footer">
+  <div class="hb-footer-cols">
+    <div><p class="hb-footer-h">Help</p><a href="/shipping">Shipping &amp; returns</a><a href="/shipping#size-guide">Size guide</a><a href="mailto:[YOUR EMAIL]">Contact us</a></div>
+    <div><p class="hb-footer-h">Brand</p><a href="/about">Our story</a><a href="/a-la-turca">Drop 01: À la Turca</a><a href="/#next-drop">Next drop</a></div>
+    <div><p class="hb-footer-h">Legal</p><a href="/shipping#returns">Returns policy</a><a href="/shipping">Delivery</a></div>
+    <div class="hb-footer-brand"><p class="hb-logo hb-logo-sm">House of BB</p><p>Turkish history, with a modern touch.</p></div>
   </div>
+  <div class="hb-footer-bottom"><span>© <span id="year">2026</span> House of BB</span><span>United Kingdom (GBP £)</span></div>
 </footer>
 
 <script src="/app.js"></script>

@@ -3,27 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shipping, returns &amp; sizes — House of BB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/v2.css">
 <script>try{if((sessionStorage.getItem("hobb-ebru")&&!/[?&]intro=/.test(location.search))||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ebru-seen")}catch(e){}</script>
+<title>Shipping, returns &amp; sizes — House of BB</title>
+<meta name="description" content="House of BB">
+<meta property="og:title" content="Shipping, returns &amp; sizes — House of BB">
+<meta property="og:image" content="/images/a-la-turca.jpg">
 </head>
-<body>
+<body class="v2">
 <div id="ebru-loader" aria-hidden="true"><canvas></canvas><p>House of BB</p></div>
 
-<div class="announce">DROP 01 · LIMITED TO 100 PIECES · FREE UK DELIVERY</div>
+<div class="hb-announce" aria-label="Announcements"><div class="hb-marquee"><span>Free UK delivery</span><span>Drop 01: À la Turca</span><span>Limited to 100 pieces, never made again</span><span>Free UK delivery</span><span>Drop 01: À la Turca</span><span>Limited to 100 pieces, never made again</span></div></div>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="/">House of BB</a>
-    <nav class="nav" aria-label="Main">
-      <a href="/">Shop</a>
-      <a href="/about">About us</a>
-    </nav>
+<header class="hb-header">
+  <button class="hb-menu-btn" type="button" aria-expanded="false" aria-controls="hb-drawer">Menu</button>
+  <nav class="hb-nav" aria-label="Main">
+    <a href="/a-la-turca" data-nav="shop">Shop</a>
+    <a href="/#collections" data-nav="collections">Collections</a>
+    <a href="/about" data-nav="brand">Brand</a>
+  </nav>
+  <a class="hb-logo" href="/">House of BB</a>
+  <div class="hb-nav hb-nav-right">
+    <a href="/shipping" data-nav="help" aria-current="page" class="hb-hide-sm">Help</a>
+    <a href="/a-la-turca" class="hb-bag">Bag (0)</a>
   </div>
 </header>
+<nav id="hb-drawer" class="hb-drawer" aria-label="Menu" hidden>
+  <a href="/a-la-turca">Shop</a>
+  <a href="/#collections">Collections</a>
+  <a href="/about">Brand</a>
+  <a href="/shipping">Help</a>
+</nav>
+
+
 
 <main class="page">
   <h1>Shipping &amp; returns</h1>
@@ -33,7 +49,7 @@
   <p>We deliver across the UK with tracking. Orders usually arrive within 3–7 working days, and you'll get an email with your tracking link as soon as your order is on its way.</p>
   <p>Delivery is free on every UK order.</p>
 
-  <h2>Returns</h2>
+  <h2 id="returns">Returns</h2>
   <p>You can cancel your order and return unworn items within 14 days of receiving them. Email <a href="mailto:[YOUR EMAIL]">[YOUR EMAIL]</a> with your order number to start a return. Once we receive the item, we'll refund you within 14 days.</p>
   <p>If your tee arrives damaged or with a printing fault, send us a photo within 30 days and we'll replace it free of charge.</p>
 
@@ -54,16 +70,29 @@
   <p>Questions about an order? Email <a href="mailto:[YOUR EMAIL]">[YOUR EMAIL]</a>.</p>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> House of BB</span>
-    <nav aria-label="Footer">
-      <a href="/about">About us</a>
-      <a href="/shipping">Shipping &amp; returns</a>
-      <a href="/shipping#size-guide">Size guide</a>
-      <a href="mailto:[YOUR EMAIL]">Contact</a>
-    </nav>
+
+<section class="hb-club" id="newsletter">
+  <div class="hb-club-text">
+    <p class="hb-kicker">Join the house</p>
+    <h2>First to every drop.</h2>
+    <p>Each design is made once, in a run of 100. Members hear about the next drop before anyone else.</p>
   </div>
+  <!-- Replace action with your email provider's form URL (e.g. Mailchimp, Kit, Klaviyo) -->
+  <form class="hb-club-form" action="[NEWSLETTER_FORM_URL]" method="post">
+    <label for="email" class="sr-only">Email address</label>
+    <input id="email" name="email" type="email" placeholder="Email address" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer class="site-footer hb-footer">
+  <div class="hb-footer-cols">
+    <div><p class="hb-footer-h">Help</p><a href="/shipping">Shipping &amp; returns</a><a href="/shipping#size-guide">Size guide</a><a href="mailto:[YOUR EMAIL]">Contact us</a></div>
+    <div><p class="hb-footer-h">Brand</p><a href="/about">Our story</a><a href="/a-la-turca">Drop 01: À la Turca</a><a href="/#next-drop">Next drop</a></div>
+    <div><p class="hb-footer-h">Legal</p><a href="/shipping#returns">Returns policy</a><a href="/shipping">Delivery</a></div>
+    <div class="hb-footer-brand"><p class="hb-logo hb-logo-sm">House of BB</p><p>Turkish history, with a modern touch.</p></div>
+  </div>
+  <div class="hb-footer-bottom"><span>© <span id="year">2026</span> House of BB</span><span>United Kingdom (GBP £)</span></div>
 </footer>
 
 <script src="/app.js"></script>
