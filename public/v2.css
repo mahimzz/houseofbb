@@ -190,3 +190,25 @@ body.v2 .muted, body.v2 .product-sub { color: var(--mid); }
 /* headings on dark backgrounds stay white */
 body.v2 .hb-hero h1, body.v2 .hb-story h2 { color: #fff; }
 .hb-hero-shade { background: linear-gradient(180deg, rgba(5, 12, 30, .2) 0%, rgba(5, 12, 30, .2) 35%, rgba(5, 12, 30, .8) 100%); }
+
+/* Product-first homepage: no hero, the product sits right under the header */
+.hb-values-tight { margin-top: 0; border-top: 0; padding-top: 40px; }
+
+/* Sticky "Buy now" bar */
+.hb-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; gap: 14px; padding: 10px 28px; background: rgba(255, 255, 255, .97); backdrop-filter: blur(8px); border-top: 1px solid var(--hair); box-shadow: 0 -8px 24px rgba(0, 0, 0, .06); transform: translateY(110%); transition: transform .3s ease; }
+.hb-sticky.is-on { transform: none; }
+.hb-sticky img { width: 46px; height: 50px; object-fit: cover; background: var(--grey); }
+.hb-sticky-info { flex: 1; min-width: 0; }
+.hb-sticky-name { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hb-sticky-price { margin: 2px 0 0; font-size: 12px; color: var(--mid); }
+.hb-sticky select { height: 46px; padding: 0 30px 0 14px; border: 1px solid #CFCCC6; background: #fff; font: 500 13px var(--sans); color: var(--ink); border-radius: 0; }
+.hb-sticky .hb-btn { height: 46px; padding: 0 28px; }
+body.has-sticky { padding-bottom: 70px; }
+@media (max-width: 600px) {
+  .hb-sticky { padding: 8px 12px; gap: 8px; }
+  .hb-sticky img { display: none; }
+  .hb-sticky-name { font-size: 12px; }
+  .hb-sticky-price { font-size: 11px; }
+  .hb-sticky select { padding: 0 22px 0 10px; }
+  .hb-sticky .hb-btn { padding: 0 18px; }
+}
