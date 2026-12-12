@@ -1026,7 +1026,7 @@
       if (list.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
     }
     addEventListener('pointerdown', function (e) {
-      spawn(e.clientX, e.clientY, 8, true);
+      spawn(e.clientX, e.clientY, 1, true);
     }, { passive: true });
   }
 
