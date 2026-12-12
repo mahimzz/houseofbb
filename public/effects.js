@@ -417,7 +417,7 @@
     }
     var S = SKY_SCENES[name];
     el.classList.add('dawn', 'sky-' + name);
-    var tmp = document.createElement('div'); tmp.innerHTML = skylineSVG();
+    var tmp = document.createElement('div'); tmp.innerHTML = skylineSVG(true);
     var land = tmp.querySelector('#hobb-land'), isle = tmp.querySelector('.island .l-lm'), wins = tmp.querySelector('#hobb-land ~ .lights');
     land.removeAttribute('id'); land.querySelectorAll('.haze' + (S.night ? '' : ', .lights')).forEach(function (n) { n.remove(); });
     var lit = land.querySelector('.lights'); if (lit) { lit.classList.add('dw-lights'); lit.remove(); }
@@ -457,16 +457,16 @@
       var len = 0, x = 800;
       try { len = Math.ceil(n.getTotalLength()); var bb = n.getBBox(); x = bb.x; } catch (e) {}
       if (!len) return;
-      var far = !!n.closest('.l-far'), delay = Math.max(0, (x - minX) / span) * 1650 + (far ? 350 : 0);
+      var far = !!n.closest('.l-far'), delay = Math.max(0, (x - minX) / span) * 750 + (far ? 150 : 0);
       n.style.strokeDasharray = len; n.style.strokeDashoffset = len;
-      n.style.animation = 'calliDraw ' + (far ? 950 : 750) + 'ms ease-out ' + delay.toFixed(0) + 'ms forwards';
+      n.style.animation = 'calliDraw ' + (far ? 550 : 450) + 'ms ease-out ' + delay.toFixed(0) + 'ms forwards';
       if (far) n.classList.add('dw-far');
     });
     var sunEl = el.querySelector('.dw-sun');
     var s = function (cls, ms) { setTimeout(function () { el.classList.add(cls); }, ms); };
-    setTimeout(function () { el.classList.add('is-dawning'); sunEl.style.transform = 'translate(' + S.sun[2] + 'px,' + S.sun[3] + 'px)'; }, 1600);
-    s('is-titled', 1900); s('is-filled', 2700);
-    setTimeout(done, 5000);
+    setTimeout(function () { el.classList.add('is-dawning'); sunEl.style.transform = 'translate(' + S.sun[2] + 'px,' + S.sun[3] + 'px)'; }, 700);
+    s('is-titled', 800); s('is-filled', 1300);
+    setTimeout(done, 2500);
   }
 
   function silkIntro(el, done) {          // option 10: an embroidered navy silk curtain is drawn back to reveal the drop
@@ -667,7 +667,7 @@
   }
   function hillY(x) { return B - 8 - 54 * Math.exp(-Math.pow((x - 215) / 170, 2)); }
 
-  function skylineSVG() {
+  function skylineSVG(lite) {          // lite: the opening scene, with far fewer minarets so it reads cleanly
     var far = '', mid = '', near = '', lm = '', i, x;
     wins = ''; seed = 11;
 
@@ -675,7 +675,7 @@
     far += P('M0 ' + B + 'V' + (B - 46) + 'C150 ' + (B - 56) + ' 320 ' + (B - 66) + ' 470 ' + (B - 70) + 'C580 ' + (B - 70) + ' 660 ' + (B - 48) + ' 760 ' + (B - 22) + 'L800 ' + B + 'Z');
     x = 470;
     far += rect(x - 52, B - 92, 104, 26) + half(x - 30, B - 90, 30, 0.7, -1) + half(x + 30, B - 90, 30, 0.7, 1) + dome(x, B - 100, 34, 0.85, 8, true);
-    [-62, -48, 48, 62].forEach(function (dx, j) { far += minaret(x + dx, B - 66, j % 3 ? 96 : 84, 6, j % 3 ? 3 : 2); });
+    if (!lite) [-62, -48, 48, 62].forEach(function (dx, j) { far += minaret(x + dx, B - 66, j % 3 ? 96 : 84, 6, j % 3 ? 3 : 2); });
     far += P('M1120 ' + B + 'C1210 ' + (B - 18) + ' 1300 ' + (B - 12) + ' 1380 ' + (B - 26) + 'C1460 ' + (B - 40) + ' 1540 ' + (B - 30) + ' 1600 ' + (B - 42) + 'V' + B + 'Z');
     for (i = 0; i < 26; i++) { x = 1140 + i * 17 + rnd() * 6; far += rect(x, B - 18 - rnd() * 16 - (x > 1380 ? 14 : 0), 10 + rnd() * 6, 40); }
     far += rect(1388, B - 96, 5, 82) + rect(1400, B - 96, 5, 82) + rect(1386, B - 70, 21, 3) + rect(1386, B - 40, 21, 3);
@@ -685,8 +685,10 @@
 
     // MID: back row of Galata houses, the far minarets of each mosque
     for (x = -10; x < 430; x += 20 + rnd() * 12) { var w = 16 + rnd() * 12; mid += house(x, hillY(x + w / 2) - 16, w, 14 + rnd() * 16, true); }
-    mid += minaret(640 - 242, B, 150, 8.5, 2) + minaret(640 - 128, B, 166, 9, 3) + minaret(640 + 128, B, 166, 9, 3);
-    mid += minaret(990 - 150, B, 140, 9, 1) + minaret(990 + 190, B, 134, 8.5, 1);
+    if (!lite) {
+      mid += minaret(640 - 242, B, 150, 8.5, 2) + minaret(640 - 128, B, 166, 9, 3) + minaret(640 + 128, B, 166, 9, 3);
+      mid += minaret(990 - 150, B, 140, 9, 1) + minaret(990 + 190, B, 134, 8.5, 1);
+    }
     mid += tree(1190, B - 40, 12) + tree(1330, B - 30, 14) + tree(1268, B - 46, 11);
 
     // NEAR: Galata hill and tower
@@ -713,7 +715,7 @@
     lm += rect(x - 46, B - 96, 92, 38) + half(x - 44, B - 60, 46, 0.76, -1) + half(x + 44, B - 60, 46, 0.76, 1);
     [-50, 50].forEach(function (dx) { lm += rect(x + dx - 5, B - 106, 10, 48) + dome(x + dx, B - 106, 6, 1.2, 0, true); });
     lm += dome(x, B - 92, 50, 0.9, 10, true);
-    lm += minaret(x - 258, B, 150, 8.5, 2) + minaret(x - 142, B, 168, 9, 3) + minaret(x + 142, B, 168, 9, 3);
+    lm += (lite ? '' : minaret(x - 258, B, 150, 8.5, 2)) + minaret(x - 142, B, 168, 9, 3) + minaret(x + 142, B, 168, 9, 3);
     for (i = 0; i < 9; i++) wins += '<rect class="win soft" x="' + (x - 40 + i * 10) + '" y="' + (B - 100) + '" width="3.4" height="6" rx="1.7"/>';
 
     // Hagia Sophia: low wide dome on a ribbed drum, massive buttresses, four minarets

@@ -290,20 +290,20 @@ legend { font-size: 14px; font-weight: 600; letter-spacing: .08em; margin-bottom
 .is-diving .nz-tag { opacity: 0 !important; transition: opacity .2s; }
 
 /* ---------------------------------------------------------------- Intro: Istanbul skyline (dawn / morning / sunset / night) */
-#ebru-loader.dawn { background: #040A20; transition: opacity .9s ease; }
+#ebru-loader.dawn { background: #040A20; transition: opacity .45s ease; }
 #ebru-loader.dawn canvas, #ebru-loader.dawn > p { display: none; }
 .dawn-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.dw-land * { fill: var(--dw-sil); fill-opacity: 0; stroke: #E9C46A; stroke-width: 1.1; stroke-linejoin: round; transition: fill-opacity 1.3s ease, stroke-opacity 1.3s ease; }
+.dw-land * { fill: var(--dw-sil); fill-opacity: 0; stroke: #E9C46A; stroke-width: 1.1; stroke-linejoin: round; transition: fill-opacity .7s ease, stroke-opacity .7s ease; }
 .dw-land .dw-far { stroke-opacity: .55; }
 .dw-land { filter: drop-shadow(0 0 3px rgba(233, 196, 106, .55)); }
 .dw-land .dw-lights, .dw-land .dw-lights * { stroke: none; fill: #FFD58A; fill-opacity: 1; }
-.dw-lights { opacity: 0; transition: opacity 1.4s ease .4s; }
-.dw-night { transition: opacity 1.9s ease; }
-.dw-sun { transition: transform 2.6s cubic-bezier(.25, .5, .3, 1); }
-.dw-sea { opacity: 0; transition: opacity 1.7s ease; }
-.dw-stars { opacity: 0; transition: opacity 1.6s ease .3s; }
-.dw-title { font: 400 44px "Playfair Display", Georgia, serif; fill: #F3D88E; opacity: 0; transition: opacity 1s ease, fill 1.2s ease; }
-.dw-sub { font: 500 11px var(--sans, Inter, sans-serif); letter-spacing: 5px; fill: #F3D88E; opacity: 0; transition: opacity 1s ease .3s, fill 1.2s ease; }
+.dw-lights { opacity: 0; transition: opacity .7s ease .1s; }
+.dw-night { transition: opacity 1s ease; }
+.dw-sun { transition: transform 1.5s cubic-bezier(.25, .5, .3, 1); }
+.dw-sea { opacity: 0; transition: opacity 1s ease; }
+.dw-stars { opacity: 0; transition: opacity .9s ease .1s; }
+.dw-title { font: 400 44px "Playfair Display", Georgia, serif; fill: #F3D88E; opacity: 0; transition: opacity .5s ease, fill .7s ease; }
+.dw-sub { font: 500 11px var(--sans, Inter, sans-serif); letter-spacing: 5px; fill: #F3D88E; opacity: 0; transition: opacity .5s ease .15s, fill .7s ease; }
 .is-dawning .dw-night { opacity: 0; }
 .is-dawning .dw-sea { opacity: 1; }
 .is-dawning .dw-stars { opacity: 1; }
