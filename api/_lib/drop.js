@@ -15,7 +15,7 @@ export const DROP = {
 };
 
 export function isConfigured() {
-  return Boolean(process.env.STRIPE_SECRET_KEY && process.env.PRICE_PENCE);
+  return Boolean(process.env.STRIPE_SECRET_KEY);
 }
 
 export async function getStock() {

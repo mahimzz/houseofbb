@@ -81,7 +81,7 @@ Vercel's free plan doesn't allow selling; Netlify's free plan does. The site wor
 ## Before launch: fill in the placeholders
 
 Search the `public` folder for `[`. You'll find:
-- the product page price, now £20 (must match `PRICE_PENCE=2000`)
+- the product price, now £35, set once in `api/_lib/product.js` and shown on the pages
 - fabric, fit and delivery days
 - the About us story: `[YEAR]`, `[FOUNDER NAME]`, `[CITY]`, `[WHAT BB STANDS FOR]`. The story is a draft, so make it true to you.
 - `[YOUR EMAIL]`, the size chart (use Printful's chart for your tee) and delivery times
@@ -100,6 +100,28 @@ Each design sells a set number of pieces (default 100), then the site switches t
 - **Keep it honest:** once a drop sells out, don't reprint that design. The site promises each one is made once.
 
 ## Changing things later
-- **Price or delivery cost:** change `PRICE_PENCE` / `SHIPPING_PENCE` in Vercel and the price on `index.html`.
+- **Price:** change `PRICE_PENCE` in `api/_lib/product.js` and the £ figure on `index.html` and `a-la-turca.html`. **Delivery:** `SHIPPING_PENCE` in Vercel.
 - **Using Printify instead:** only `api/webhook.js` changes. The order goes to Printify's API instead of Printful's.
 - **More designs:** each new tee needs its own page or a product grid, and its own Printful variant IDs. I can add this when you're ready.
+
+
+## Ambassador scheme (people earn cash for sales they bring in)
+
+Runs entirely on Stripe: no extra service, no monthly fee.
+
+**Add an ambassador** (2 minutes, in the Stripe dashboard):
+1. *Product catalogue → Coupons:* create one coupon once, e.g. **"Ambassador 10% off"** (10%, once per customer).
+2. On that coupon, *Add promotion code*: the code is the ambassador's code, e.g. **AYSE10**.
+   Under *Metadata* add `name` = their name and, if they'd like to see their own sales, `pin` = a 4-digit number.
+3. Give them their link: **https://houseofbb.co.uk/?ref=AYSE10** and a QR code of that link.
+   Anyone who opens it gets the code applied at checkout automatically (it's remembered for 30 days).
+   Customers can also type the code at checkout.
+
+**Pay them** once a month:
+- Open **/api/ambassadors?key=YOUR_ADMIN_KEY** (set `ADMIN_KEY` in Vercel first).
+- It lists every code by month: orders, tees, refunds, and cash owed (`COMMISSION_PENCE`, default £3.50 a tee).
+  Months only show **Ready to pay** once they're 30 days past, so returns don't get paid out.
+- Pay by bank transfer and keep the receipts: commissions are a business expense.
+- An ambassador can see their own sales at **/api/ambassadors?code=AYSE10&pin=1234**.
+
+To stop a code, switch it off in Stripe (*Promotion codes → Archive*).

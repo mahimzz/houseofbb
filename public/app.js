@@ -1,6 +1,21 @@
 // House of BB: product page checkout and small page helpers.
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Ambassador codes: houseofbb.co.uk/?ref=AYSE10 (or their QR code) remembers the code for 30 days.
+const REF_DAYS = 30;
+function getRef() {
+  try {
+    const fromUrl = new URLSearchParams(location.search).get('ref');
+    if (fromUrl) localStorage.setItem('hobb-ref', JSON.stringify({ code: fromUrl.toUpperCase().slice(0, 40), at: Date.now() }));
+    const saved = JSON.parse(localStorage.getItem('hobb-ref') || 'null');
+    if (saved && Date.now() - saved.at < REF_DAYS * 864e5) return saved.code;
+  } catch (e) {}
+  return '';
+}
+const REF = getRef();
+const refNote = document.getElementById('ref-note');
+if (REF && refNote) { refNote.textContent = `Code ${REF} will be applied at checkout`; refNote.hidden = false; }
+
 // Photo gallery: switch the main image between the tee and the close-up.
 const mainImage = document.getElementById('main-image');
 document.querySelectorAll('.thumb').forEach((thumb) => {
@@ -32,7 +47,7 @@ if (form) {
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ size }),
+        body: JSON.stringify({ size, ref: REF }),
       });
       const data = await res.json();
       if (data.error === 'not_configured') {

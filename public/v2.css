@@ -212,3 +212,5 @@ body.has-sticky { padding-bottom: 70px; }
   .hb-sticky select { padding: 0 22px 0 10px; }
   .hb-sticky .hb-btn { padding: 0 18px; }
 }
+
+.hb-ref-note { margin: -18px 0 24px; padding: 8px 12px; background: #EAF4EE; color: #1E5C3A; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
